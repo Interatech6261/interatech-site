@@ -561,3 +561,86 @@ p {
 .prose li + li {
   margin-top: 0.4rem;
 }
+
+/* --------------------------------------------------------------------------
+   9. Animações progressivas e microinterações
+   -------------------------------------------------------------------------- */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.home-service-card,
+.diff-card,
+.step-card,
+.service-card,
+.gallery-card {
+  transition:
+    transform 220ms ease,
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .home-service-card:hover,
+  .diff-card:hover,
+  .step-card:hover,
+  .service-card:hover,
+  .gallery-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .home-service-card__img,
+  .hero__img {
+    transition: transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .home-service-card:hover .home-service-card__img,
+  .hero__media:hover .hero__img {
+    transform: scale(1.035);
+  }
+
+  .home-service-card__link {
+    transition: transform var(--transition-fast);
+  }
+
+  .home-service-card:hover .home-service-card__link {
+    transform: translateX(3px);
+  }
+}
+
+.home-service-card:focus-within,
+.diff-card:focus-within,
+.step-card:focus-within,
+.service-card:focus-within,
+.gallery-card:focus-within {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .home-service-card,
+  .diff-card,
+  .step-card,
+  .service-card,
+  .gallery-card,
+  .home-service-card__img,
+  .hero__img,
+  .home-service-card__link {
+    transition: none;
+  }
+}
