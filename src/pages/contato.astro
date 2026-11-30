@@ -15,12 +15,12 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
     { name: 'Contato', url: '/contato/' },
   ]}
 >
-  <section class="page-hero diag-grid-bg">
+  <section class="page-hero section--diag-bg">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Contato</span>
+        <a href="/" class="breadcrumb__link">Home</a>
+        <span class="breadcrumb__separator" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Contato</span>
       </nav>
       <h1 class="page-hero__title">Contato e Orçamento</h1>
       <p class="page-hero__subtitle">
@@ -30,15 +30,15 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
   </section>
 
   <section class="section section--white">
-    <div class="container contact-grid">
-      <div class="contact-info-panel">
+    <div class="container contact">
+      <div class="contact__info-panel">
         <span class="eyebrow">Canais diretos</span>
-        <h2 class="section-title diag-accent-bar">{SITE_CONFIG.fullTitle}</h2>
-        <p class="section-lead">
+        <h2 class="section__title accent-bar">{SITE_CONFIG.fullTitle}</h2>
+        <p class="section__lead">
           O WhatsApp é o canal mais rápido para enviar detalhes do seu computador ou notebook e solicitar orçamento.
         </p>
 
-        <div class="contact-actions">
+        <div class="contact__actions">
           <a
             href={whatsappUrl}
             target="_blank"
@@ -61,29 +61,39 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
           </a>
         </div>
 
-        <dl class="contact-details">
+        <dl class="contact__details">
           <div>
-            <dt>Telefone e WhatsApp</dt>
-            <dd>{SITE_CONFIG.phone.display}</dd>
+            <dt class="contact__detail-term">Telefone e WhatsApp</dt>
+            <dd class="contact__detail-desc">{SITE_CONFIG.phone.display}</dd>
           </div>
           <div>
-            <dt>Endereço</dt>
-            <dd>{SITE_CONFIG.address.full}</dd>
+            <dt class="contact__detail-term">Endereço</dt>
+            <dd class="contact__detail-desc">{SITE_CONFIG.address.full}</dd>
           </div>
           <div>
-            <dt>Redes Sociais</dt>
-            <dd class="contact-socials">
-              <a href={SITE_CONFIG.social.instagram} target="_blank" rel="noopener noreferrer">
+            <dt class="contact__detail-term">Redes Sociais</dt>
+            <dd class="contact__detail-desc contact__socials">
+              <a
+                href={SITE_CONFIG.social.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact__social-link"
+              >
                 Instagram (@recuperatech.vr)
               </a>
-              <a href={SITE_CONFIG.social.facebook} target="_blank" rel="noopener noreferrer">
+              <a
+                href={SITE_CONFIG.social.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact__social-link"
+              >
                 Facebook (Recupera Tech)
               </a>
             </dd>
           </div>
         </dl>
 
-        <div class="contact-route">
+        <div class="contact__route">
           <a
             href={SITE_CONFIG.maps.queryUrl}
             target="_blank"
@@ -109,26 +119,34 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
           data-endpoint={SITE_CONFIG.contactFormEndpoint}
           data-whatsapp-number={SITE_CONFIG.whatsapp.number}
         >
-          <div class="form-field">
-            <label for="contact-name">Nome *</label>
-            <input id="contact-name" name="name" type="text" required autocomplete="name" />
+          <div class="contact-form__field">
+            <label for="contact-name" class="contact-form__label">Nome *</label>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              class="contact-form__input"
+              required
+              autocomplete="name"
+            />
           </div>
 
-          <div class="form-field">
-            <label for="contact-phone">Telefone / WhatsApp *</label>
+          <div class="contact-form__field">
+            <label for="contact-phone" class="contact-form__label">Telefone / WhatsApp *</label>
             <input
               id="contact-phone"
               name="phone"
               type="tel"
+              class="contact-form__input"
               required
               autocomplete="tel"
               placeholder="(24) 99999-9999"
             />
           </div>
 
-          <div class="form-field">
-            <label for="contact-service">Serviço desejado *</label>
-            <select id="contact-service" name="service" required>
+          <div class="contact-form__field">
+            <label for="contact-service" class="contact-form__label">Serviço desejado *</label>
+            <select id="contact-service" name="service" class="contact-form__input" required>
               <option value="">Selecione uma opção</option>
               <option value="Montagem e Personalização">Montagem e Personalização</option>
               <option value="Upgrades de Hardware">Upgrades de Hardware</option>
@@ -140,12 +158,13 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
             </select>
           </div>
 
-          <div class="form-field">
-            <label for="contact-message">Mensagem *</label>
+          <div class="contact-form__field">
+            <label for="contact-message" class="contact-form__label">Mensagem *</label>
             <textarea
               id="contact-message"
               name="message"
               rows="4"
+              class="contact-form__input"
               required
               placeholder="Descreva seu computador/notebook e o que você precisa."
             ></textarea>
@@ -155,7 +174,7 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
             {hasFormEndpoint ? 'Enviar solicitação' : 'Enviar pelo WhatsApp'}
           </button>
 
-          <p id="contact-form-status" class="form-status" role="status" aria-live="polite" hidden></p>
+          <p id="contact-form-status" class="contact-form__status" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </div>
@@ -163,14 +182,15 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
 
   <section class="section section--light section--compact">
     <div class="container">
-      <div class="section-header">
+      <div class="section__header">
         <span class="eyebrow">Localização</span>
-        <h2 class="section-title">Mapa de localização — Vila Santa Cecília</h2>
-        <p class="section-lead">{SITE_CONFIG.address.full}</p>
+        <h2 class="section__title">Mapa de localização — Vila Santa Cecília</h2>
+        <p class="section__lead">{SITE_CONFIG.address.full}</p>
       </div>
 
       <div class="contact-map">
         <iframe
+          class="contact-map__iframe"
           title="Mapa da RECUPERATECH — Rua 16, 65 - Vila Santa Cecília, Volta Redonda - RJ"
           src={SITE_CONFIG.maps.embedUrl}
           loading="lazy"
@@ -278,7 +298,13 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
 </script>
 
 <style>
-  .contact-grid {
+  /**
+   * Bloco: .contact
+   * Grid principal da página de contato dividindo canais diretos e formulário.
+   * Elementos: __info-panel, __actions, __details, __detail-term, __detail-desc,
+   *            __socials, __social-link, __route
+   */
+  .contact {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -286,20 +312,20 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
   }
 
   @media (min-width: 960px) {
-    .contact-grid {
+    .contact {
       grid-template-columns: 1fr 1fr;
       gap: 3.5rem;
     }
   }
 
-  .contact-actions {
+  .contact__actions {
     margin-top: 1.5rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
   }
 
-  .contact-details {
+  .contact__details {
     margin: 2rem 0 1.25rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--color-gray-200);
@@ -308,7 +334,7 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
     gap: 1.1rem;
   }
 
-  .contact-details dt {
+  .contact__detail-term {
     font-size: 0.78rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -317,23 +343,28 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
     margin-bottom: 0.2rem;
   }
 
-  .contact-details dd {
+  .contact__detail-desc {
     margin: 0;
     color: var(--color-text-dark);
     font-weight: 500;
   }
 
-  .contact-socials {
+  .contact__socials {
     display: flex;
     flex-direction: column;
     gap: 0.3rem;
   }
 
-  .contact-socials a {
+  .contact__social-link {
     color: var(--color-black);
     text-decoration: underline;
   }
 
+  /**
+   * Bloco: .contact-form-panel
+   * Cartão container do formulário de atendimento.
+   * Elementos: __title, __desc
+   */
   .contact-form-panel {
     background-color: var(--color-white);
     border: 1px solid var(--color-gray-200);
@@ -354,27 +385,30 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
     margin-bottom: 1.35rem;
   }
 
+  /**
+   * Bloco: .contact-form
+   * Campos, rótulos e feedback de status do formulário de contato.
+   * Elementos: __field, __label, __input, __status
+   */
   .contact-form {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
 
-  .form-field {
+  .contact-form__field {
     display: flex;
     flex-direction: column;
     gap: 0.35rem;
   }
 
-  .form-field label {
+  .contact-form__label {
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-black);
   }
 
-  .form-field input,
-  .form-field select,
-  .form-field textarea {
+  .contact-form__input {
     width: 100%;
     padding: 0.72rem 0.85rem;
     font-family: inherit;
@@ -385,15 +419,13 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
     border-radius: var(--radius-sm);
   }
 
-  .form-field input:focus,
-  .form-field select:focus,
-  .form-field textarea:focus {
+  .contact-form__input:focus {
     outline: 2px solid var(--color-red);
     outline-offset: 1px;
     border-color: var(--color-red);
   }
 
-  .form-status {
+  .contact-form__status {
     font-size: 0.875rem;
     font-weight: 600;
     color: var(--color-black);
@@ -402,13 +434,18 @@ const hasFormEndpoint = Boolean(SITE_CONFIG.contactFormEndpoint);
     border-radius: var(--radius-sm);
   }
 
+  /**
+   * Bloco: .contact-map
+   * Container do mapa incorporado do Google Maps na página de contato.
+   * Elemento: __iframe
+   */
   .contact-map {
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--color-gray-200);
   }
 
-  .contact-map iframe {
+  .contact-map__iframe {
     width: 100%;
     height: 380px;
     border: 0;

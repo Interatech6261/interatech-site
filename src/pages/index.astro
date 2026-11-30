@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
@@ -90,7 +91,7 @@ const steps = [
   extraSchemas={[faqSchema]}
 >
   <!-- Seção 1 — Hero / Banner principal -->
-  <section class="hero section--dark diag-grid-bg">
+  <section class="hero section--dark section--diag-bg">
     <div class="container hero__grid">
       <div class="hero__content">
         <p class="hero__location">Atendimento em Volta Redonda - RJ.</p>
@@ -122,11 +123,16 @@ const steps = [
       </div>
 
       <div class="hero__media">
-        <img
-          src={SITE_IMAGES.hero.src}
+        <Image
+          class="hero__img"
+          src={SITE_IMAGES.hero.image}
           alt={SITE_IMAGES.hero.alt}
-          width="1200"
-          height="750"
+          width={900}
+          height={600}
+          widths={[480, 768, 900]}
+          sizes="(max-width: 959px) 100vw, 48vw"
+          format="webp"
+          quality={82}
           loading="eager"
           decoding="sync"
           fetchpriority="high"
@@ -136,22 +142,22 @@ const steps = [
   </section>
 
   <!-- Seção 2 — Apresentação -->
-  <section class="section section--white">
-    <div class="container intro-grid">
+  <section class="section section--white section--lazy">
+    <div class="container intro">
       <div>
         <span class="eyebrow">Especialistas em tecnologia</span>
-        <h2 class="section-title diag-accent-bar">
+        <h2 class="section__title accent-bar">
           Soluções técnicas para computadores e notebooks com foco em confiança e qualidade
         </h2>
       </div>
-      <div class="intro-grid__body">
+      <div class="intro__body">
         <p>
           A <strong>RECUPERATECH</strong>, marca integrante do <strong>Grupo INTERATECH</strong>, atua com montagem, manutenção, personalização, upgrades e assistência técnica para computadores e notebooks em Volta Redonda - RJ.
         </p>
         <p>
           Nosso trabalho une diagnóstico técnico criterioso, transparência no orçamento e atenção aos detalhes em cada bancada, ajudando você a extrair o melhor do seu equipamento com segurança.
         </p>
-        <div class="intro-grid__cta">
+        <div class="intro__cta">
           <a href="/sobre-nos/" class="btn btn--secondary-light">
             Conheça a RECUPERATECH
           </a>
@@ -161,27 +167,32 @@ const steps = [
   </section>
 
   <!-- Seção 3 — Principais serviços -->
-  <section class="section section--light" id="principais-servicos">
+  <section class="section section--light section--lazy" id="principais-servicos">
     <div class="container">
-      <div class="section-header">
+      <div class="section__header">
         <span class="eyebrow">Principais serviços</span>
-        <h2 class="section-title">Como podemos ajudar o seu equipamento</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Como podemos ajudar o seu equipamento</h2>
+        <p class="section__lead">
           Conheça as principais áreas de atendimento da RECUPERATECH e acesse os detalhes de cada categoria.
         </p>
       </div>
 
-      <div class="grid-3">
+      <div class="grid grid--3">
         {HOME_SERVICE_CARDS.map((card) => {
           const img = SITE_IMAGES[card.imageKey];
           return (
             <article class="home-service-card">
               <div class="home-service-card__media">
-                <img
-                  src={img.src}
+                <Image
+                  class="home-service-card__img"
+                  src={img.image}
                   alt={img.alt}
-                  width="800"
-                  height="600"
+                  width={640}
+                  height={480}
+                  widths={[360, 640]}
+                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
+                  format="webp"
+                  quality={80}
                   loading="lazy"
                   decoding="async"
                 />
@@ -198,7 +209,7 @@ const steps = [
         })}
       </div>
 
-      <div class="section-footer-cta">
+      <div class="section__cta">
         <a href="/servicos/" class="btn btn--secondary-light">
           Ver todos os serviços
         </a>
@@ -207,14 +218,19 @@ const steps = [
   </section>
 
   <!-- Seção 4 — Montagem personalizada -->
-  <section class="section section--dark">
+  <section class="section section--dark section--lazy">
     <div class="container split-feature">
       <div class="split-feature__media">
-        <img
-          src={SITE_IMAGES.custom.src}
+        <Image
+          class="split-feature__img"
+          src={SITE_IMAGES.custom.image}
           alt={SITE_IMAGES.custom.alt}
-          width="800"
-          height="600"
+          width={760}
+          height={570}
+          widths={[400, 760]}
+          sizes="(max-width: 959px) 100vw, 48vw"
+          format="webp"
+          quality={80}
           loading="lazy"
           decoding="async"
         />
@@ -222,17 +238,17 @@ const steps = [
 
       <div class="split-feature__content">
         <span class="eyebrow">Montagem personalizada</span>
-        <h2 class="section-title">Computadores montados sob medida para o seu objetivo</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Computadores montados sob medida para o seu objetivo</h2>
+        <p class="section__lead">
           Orientamos a escolha de componentes compatíveis e executamos a montagem completa com atenção ao fluxo de ar e organização interna.
         </p>
 
         <ul class="check-list">
-          <li>Computadores gamer</li>
-          <li>Computadores para escritório</li>
-          <li>Computadores para estudos e produtividade</li>
-          <li>Computadores com water cooler e RGB</li>
-          <li>Projetos personalizados conforme necessidade e orçamento</li>
+          <li class="check-list__item">Computadores gamer</li>
+          <li class="check-list__item">Computadores para escritório</li>
+          <li class="check-list__item">Computadores para estudos e produtividade</li>
+          <li class="check-list__item">Computadores com water cooler e RGB</li>
+          <li class="check-list__item">Projetos personalizados conforme necessidade e orçamento</li>
         </ul>
 
         <a
@@ -251,14 +267,19 @@ const steps = [
   </section>
 
   <!-- Seção 5 — Upgrades e manutenção -->
-  <section class="section section--white">
+  <section class="section section--white section--lazy">
     <div class="container split-feature split-feature--reverse">
       <div class="split-feature__media">
-        <img
-          src={SITE_IMAGES.upgrade.src}
+        <Image
+          class="split-feature__img"
+          src={SITE_IMAGES.upgrade.image}
           alt={SITE_IMAGES.upgrade.alt}
-          width="800"
-          height="600"
+          width={760}
+          height={570}
+          widths={[400, 760]}
+          sizes="(max-width: 959px) 100vw, 48vw"
+          format="webp"
+          quality={80}
           loading="lazy"
           decoding="async"
         />
@@ -266,17 +287,17 @@ const steps = [
 
       <div class="split-feature__content">
         <span class="eyebrow">Upgrades e manutenção</span>
-        <h2 class="section-title">Mais fôlego e estabilidade para o seu computador atual</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Mais fôlego e estabilidade para o seu computador atual</h2>
+        <p class="section__lead">
           Nem sempre é necessário trocar de máquina. Avaliamos o seu equipamento para indicar atualizações e cuidados preventivos compatíveis com o seu hardware:
         </p>
 
         <ul class="check-list check-list--light">
-          <li><strong>Troca de HD por SSD:</strong> reduz o tempo de inicialização e agiliza a abertura de programas.</li>
-          <li><strong>Expansão de memória RAM:</strong> melhora a fluidez ao trabalhar com múltiplos aplicativos.</li>
-          <li><strong>Instalação de placas de vídeo:</strong> amplia a capacidade gráfica respeitando fonte e gabinete.</li>
-          <li><strong>Limpeza interna e troca de pasta térmica:</strong> favorece a dissipação de calor e preserva peças.</li>
-          <li><strong>Otimização e formatação:</strong> organiza o sistema operacional e remove arquivos ou programas indesejados.</li>
+          <li class="check-list__item"><strong>Troca de HD por SSD:</strong> reduz o tempo de inicialização e agiliza a abertura de programas.</li>
+          <li class="check-list__item"><strong>Expansão de memória RAM:</strong> melhora a fluidez ao trabalhar com múltiplos aplicativos.</li>
+          <li class="check-list__item"><strong>Instalação de placas de vídeo:</strong> amplia a capacidade gráfica respeitando fonte e gabinete.</li>
+          <li class="check-list__item"><strong>Limpeza interna e troca de pasta térmica:</strong> favorece a dissipação de calor e preserva peças.</li>
+          <li class="check-list__item"><strong>Otimização e formatação:</strong> organiza o sistema operacional e remove arquivos ou programas indesejados.</li>
         </ul>
 
         <a
@@ -295,17 +316,17 @@ const steps = [
   </section>
 
   <!-- Seção 6 — Por que escolher a RECUPERATECH? -->
-  <section class="section section--light">
+  <section class="section section--light section--lazy">
     <div class="container">
-      <div class="section-header section-header--center">
+      <div class="section__header section__header--center">
         <span class="eyebrow">Diferenciais</span>
-        <h2 class="section-title">Por que escolher a RECUPERATECH?</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Por que escolher a RECUPERATECH?</h2>
+        <p class="section__lead">
           Trabalhamos com critérios técnicos claros e comunicação direta em cada etapa do atendimento.
         </p>
       </div>
 
-      <div class="grid-3">
+      <div class="grid grid--3">
         {differentials.map((item) => (
           <div class="diff-card">
             <span class="diff-card__line" aria-hidden="true"></span>
@@ -315,7 +336,7 @@ const steps = [
         ))}
       </div>
 
-      <div class="section-footer-cta">
+      <div class="section__cta">
         <a
           href={differentialsWhatsappUrl}
           target="_blank"
@@ -332,12 +353,12 @@ const steps = [
   </section>
 
   <!-- Seção 7 — Galeria de serviços -->
-  <section class="section section--dark">
+  <section class="section section--dark section--lazy">
     <div class="container">
-      <div class="section-header">
+      <div class="section__header">
         <span class="eyebrow">Áreas de atuação</span>
-        <h2 class="section-title">Galeria de serviços e hardware</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Galeria de serviços e hardware</h2>
+        <p class="section__lead">
           Representação visual das frentes de montagem, manutenção preventiva, upgrades e assistência técnica para desktops e notebooks.
         </p>
       </div>
@@ -347,17 +368,17 @@ const steps = [
   </section>
 
   <!-- Seção 8 — Como funciona o atendimento? -->
-  <section class="section section--white">
+  <section class="section section--white section--lazy">
     <div class="container">
-      <div class="section-header section-header--center">
+      <div class="section__header section__header--center">
         <span class="eyebrow">Processo transparente</span>
-        <h2 class="section-title">Como funciona o atendimento?</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Como funciona o atendimento?</h2>
+        <p class="section__lead">
           Fluxo objetivo para você entender o problema, conhecer o orçamento e decidir com tranquilidade.
         </p>
       </div>
 
-      <div class="grid-4">
+      <div class="grid grid--4">
         {steps.map((step) => (
           <div class="step-card">
             <span class="step-card__num">{step.num}</span>
@@ -370,12 +391,12 @@ const steps = [
   </section>
 
   <!-- Seção 9 — Perguntas frequentes -->
-  <section class="section section--light" id="perguntas-frequentes">
+  <section class="section section--light section--lazy" id="perguntas-frequentes">
     <div class="container">
-      <div class="section-header section-header--center">
+      <div class="section__header section__header--center">
         <span class="eyebrow">Dúvidas comuns</span>
-        <h2 class="section-title">Perguntas frequentes</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Perguntas frequentes</h2>
+        <p class="section__lead">
           Respostas diretas sobre nossos serviços, atendimento em bancada e solicitação de orçamento.
         </p>
       </div>
@@ -385,27 +406,32 @@ const steps = [
   </section>
 
   <!-- Seção 10 — Localização -->
-  <section class="section section--white" id="localizacao">
-    <div class="container location-grid">
+  <section class="section section--white section--lazy" id="localizacao">
+    <div class="container location">
       <div>
         <span class="eyebrow">Onde estamos</span>
-        <h2 class="section-title">Atendimento em Volta Redonda - RJ</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Atendimento em Volta Redonda - RJ</h2>
+        <p class="section__lead">
           Visite nossa unidade na Vila Santa Cecília ou entre em contato pelo WhatsApp antes de trazer o seu equipamento.
         </p>
 
-        <div class="location-info">
-          <p><strong>{SITE_CONFIG.fullTitle}</strong></p>
+        <div class="location__info">
+          <p><strong class="location__brand">{SITE_CONFIG.fullTitle}</strong></p>
           <p>{SITE_CONFIG.address.full}</p>
           <p>
             Telefone / WhatsApp:{' '}
-            <a href={SITE_CONFIG.phone.href} data-track="phone_click" data-cta-position="home_location">
+            <a
+              href={SITE_CONFIG.phone.href}
+              class="location__phone-link"
+              data-track="phone_click"
+              data-cta-position="home_location"
+            >
               {SITE_CONFIG.phone.display}
             </a>
           </p>
         </div>
 
-        <div class="location-actions">
+        <div class="location__actions">
           <a
             href={SITE_CONFIG.maps.queryUrl}
             target="_blank"
@@ -428,8 +454,9 @@ const steps = [
         </div>
       </div>
 
-      <div class="location-map">
+      <div class="location__map">
         <iframe
+          class="location__iframe"
           title="Mapa de localização da RECUPERATECH em Volta Redonda - RJ"
           src={SITE_CONFIG.maps.embedUrl}
           loading="lazy"
@@ -450,7 +477,12 @@ const steps = [
 </BaseLayout>
 
 <style>
-  /* Hero */
+  /* ------------------------------------------------------------------------
+     Bloco: .hero
+     Primeira dobra comercial com destaque de título, CTAs e fotografia/arte.
+     Elementos: __grid, __content, __location, __title, __subtitle,
+                __actions, __brand-note, __media, __img
+     ------------------------------------------------------------------------ */
   .hero {
     padding-block: 3.5rem 4rem;
     border-bottom: 3px solid var(--color-red);
@@ -467,6 +499,7 @@ const steps = [
     .hero {
       padding-block: 4.75rem 5.25rem;
     }
+
     .hero__grid {
       grid-template-columns: 1.05fr 0.95fr;
     }
@@ -502,6 +535,12 @@ const steps = [
     margin-bottom: 1.5rem;
   }
 
+  @media (max-width: 480px) {
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+
   .hero__brand-note {
     font-size: 0.875rem;
     color: var(--color-text-light-muted);
@@ -514,13 +553,17 @@ const steps = [
     box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
   }
 
-  .hero__media img {
+  .hero__img {
     width: 100%;
     height: auto;
   }
 
-  /* Intro */
-  .intro-grid {
+  /* ------------------------------------------------------------------------
+     Bloco: .intro
+     Seção de apresentação institucional em duas colunas.
+     Elementos: __body, __cta
+     ------------------------------------------------------------------------ */
+  .intro {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -528,13 +571,13 @@ const steps = [
   }
 
   @media (min-width: 900px) {
-    .intro-grid {
+    .intro {
       grid-template-columns: 1fr 1.1fr;
       gap: 3.5rem;
     }
   }
 
-  .intro-grid__body {
+  .intro__body {
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -542,11 +585,15 @@ const steps = [
     font-size: 1.02rem;
   }
 
-  .intro-grid__cta {
+  .intro__cta {
     margin-top: 0.5rem;
   }
 
-  /* Home Service Cards */
+  /* ------------------------------------------------------------------------
+     Bloco: .home-service-card
+     Cards das 6 categorias principais de serviço na página inicial.
+     Elementos: __media, __img, __body, __title, __desc, __link
+     ------------------------------------------------------------------------ */
   .home-service-card {
     background-color: var(--color-white-pure);
     border: 1px solid var(--color-gray-200);
@@ -554,7 +601,10 @@ const steps = [
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    transition:
+      transform var(--transition-fast),
+      border-color var(--transition-fast),
+      box-shadow var(--transition-fast);
   }
 
   .home-service-card:hover {
@@ -569,7 +619,7 @@ const steps = [
     overflow: hidden;
   }
 
-  .home-service-card__media img {
+  .home-service-card__img {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -605,12 +655,12 @@ const steps = [
     text-decoration: underline;
   }
 
-  .section-footer-cta {
-    margin-top: 2.5rem;
-    text-align: center;
-  }
-
-  /* Split Feature */
+  /* ------------------------------------------------------------------------
+     Bloco: .split-feature
+     Layout dividido 50/50 para seções de Montagem Personalizada e Upgrades.
+     Elementos:   __media, __img, __content
+     Modificador: --reverse (inverte a ordem da imagem no desktop)
+     ------------------------------------------------------------------------ */
   .split-feature {
     display: grid;
     grid-template-columns: 1fr;
@@ -623,6 +673,7 @@ const steps = [
       grid-template-columns: 1fr 1fr;
       gap: 3.5rem;
     }
+
     .split-feature--reverse .split-feature__media {
       order: 2;
     }
@@ -635,11 +686,17 @@ const steps = [
     background-color: var(--color-black);
   }
 
-  .split-feature__media img {
+  .split-feature__img {
     width: 100%;
     height: auto;
   }
 
+  /* ------------------------------------------------------------------------
+     Bloco: .check-list
+     Lista de benefícios com marcador geométrico diagonal vermelho.
+     Elemento:    __item
+     Modificador: --light (para uso sobre fundos claros)
+     ------------------------------------------------------------------------ */
   .check-list {
     list-style: none;
     padding: 0;
@@ -649,13 +706,13 @@ const steps = [
     gap: 0.7rem;
   }
 
-  .check-list li {
+  .check-list__item {
     position: relative;
     padding-left: 1.5rem;
     color: var(--color-text-light-muted);
   }
 
-  .check-list li::before {
+  .check-list__item::before {
     content: '';
     position: absolute;
     left: 0;
@@ -666,7 +723,7 @@ const steps = [
     transform: skewX(-20deg);
   }
 
-  .check-list--light li {
+  .check-list--light .check-list__item {
     color: var(--color-text-muted);
   }
 
@@ -674,7 +731,11 @@ const steps = [
     color: var(--color-black);
   }
 
-  /* Differentials */
+  /* ------------------------------------------------------------------------
+     Bloco: .diff-card
+     Cards de diferenciais operacionais ("Por que escolher a RECUPERATECH?").
+     Elementos: __line, __title, __desc
+     ------------------------------------------------------------------------ */
   .diff-card {
     background-color: var(--color-white-pure);
     border: 1px solid var(--color-gray-200);
@@ -702,7 +763,11 @@ const steps = [
     color: var(--color-text-muted);
   }
 
-  /* Steps */
+  /* ------------------------------------------------------------------------
+     Bloco: .step-card
+     Cartões numerados das 4 etapas do fluxo de atendimento.
+     Elementos: __num, __title, __desc
+     ------------------------------------------------------------------------ */
   .step-card {
     background-color: var(--color-white);
     border: 1px solid var(--color-gray-200);
@@ -731,8 +796,12 @@ const steps = [
     color: var(--color-text-muted);
   }
 
-  /* Location */
-  .location-grid {
+  /* ------------------------------------------------------------------------
+     Bloco: .location
+     Seção de endereço, ações de contato e mapa incorporado do Google Maps.
+     Elementos: __info, __brand, __phone-link, __actions, __map, __iframe
+     ------------------------------------------------------------------------ */
+  .location {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.25rem;
@@ -740,12 +809,12 @@ const steps = [
   }
 
   @media (min-width: 960px) {
-    .location-grid {
+    .location {
       grid-template-columns: 0.95fr 1.05fr;
     }
   }
 
-  .location-info {
+  .location__info {
     margin-top: 1.25rem;
     display: flex;
     flex-direction: column;
@@ -753,23 +822,23 @@ const steps = [
     color: var(--color-text-muted);
   }
 
-  .location-info strong {
+  .location__brand {
     color: var(--color-black);
   }
 
-  .location-info a {
+  .location__phone-link {
     color: var(--color-red);
     font-weight: 700;
   }
 
-  .location-actions {
+  .location__actions {
     margin-top: 1.5rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
   }
 
-  .location-map {
+  .location__map {
     border-radius: var(--radius-md);
     overflow: hidden;
     border: 1px solid var(--color-gray-200);
@@ -777,7 +846,7 @@ const steps = [
     background-color: var(--color-gray-100);
   }
 
-  .location-map iframe {
+  .location__iframe {
     width: 100%;
     height: 340px;
     border: 0;

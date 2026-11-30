@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import logoRecuperatech from '../assets/images/logo-recuperatech.jpg';
+
 interface Props {
   variant?: 'dark' | 'light';
   size?: 'sm' | 'md' | 'lg';
@@ -7,23 +10,21 @@ interface Props {
 const { variant = 'dark', size = 'md' } = Astro.props;
 const textColor = variant === 'dark' ? '#F7F7F7' : '#010101';
 const subColor = variant === 'dark' ? '#B4B4BC' : '#52525B';
+const imgSize = size === 'sm' ? 32 : size === 'lg' ? 46 : 38;
 ---
 
 <span class={`brand-logo brand-logo--${size}`} aria-label="RECUPERATECH — Grupo INTERATECH">
-  <svg
-    class="brand-logo__mark"
-    viewBox="0 0 44 44"
-    width="40"
-    height="40"
-    fill="none"
-    xmlns="http://www.w3.org/2000/svg"
-    aria-hidden="true"
-  >
-    <!-- Diagonal geometric emblem inspired by technical precision -->
-    <polygon points="4,36 16,8 24,8 12,36" fill="#FC0203" />
-    <polygon points="18,36 30,8 38,8 26,36" fill={textColor} />
-    <polygon points="29,36 35,22 41,22 35,36" fill="#FC0203" />
-  </svg>
+  <span class="brand-logo__mark">
+    <Image
+      src={logoRecuperatech}
+      alt="Logo RECUPERATECH"
+      width={imgSize}
+      height={imgSize}
+      class="brand-logo__img"
+      loading="eager"
+      decoding="sync"
+    />
+  </span>
   <span class="brand-logo__text">
     <span class="brand-logo__name" style={`color: ${textColor};`}>
       RECUPERA<span class="brand-logo__accent">TECH</span>
@@ -35,6 +36,12 @@ const subColor = variant === 'dark' ? '#B4B4BC' : '#52525B';
 </span>
 
 <style>
+  /**
+   * Bloco: .brand-logo
+   * Identidade visual oficial da marca RECUPERATECH — Grupo INTERATECH.
+   * Elementos:   __mark, __img, __text, __name, __accent, __group
+   * Modificadores: --sm, --md, --lg
+   */
   .brand-logo {
     display: inline-flex;
     align-items: center;
@@ -45,18 +52,31 @@ const subColor = variant === 'dark' ? '#B4B4BC' : '#52525B';
 
   .brand-logo__mark {
     flex-shrink: 0;
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
+    background-color: var(--color-white);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
   }
 
   .brand-logo--sm .brand-logo__mark {
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
   }
 
   .brand-logo--lg .brand-logo__mark {
-    width: 44px;
-    height: 44px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-logo__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
   }
 
   .brand-logo__text {
@@ -68,16 +88,16 @@ const subColor = variant === 'dark' ? '#B4B4BC' : '#52525B';
   .brand-logo__name {
     font-family: var(--font-display);
     font-weight: 800;
-    font-size: 1.15rem;
+    font-size: 1.12rem;
     letter-spacing: 0.03em;
   }
 
   .brand-logo--sm .brand-logo__name {
-    font-size: 1rem;
+    font-size: 0.98rem;
   }
 
   .brand-logo--lg .brand-logo__name {
-    font-size: 1.35rem;
+    font-size: 1.32rem;
   }
 
   .brand-logo__accent {

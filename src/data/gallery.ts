@@ -1,84 +1,106 @@
+import type { ImageMetadata } from 'astro';
+import heroPcImg from '../assets/images/home-pc.jpg';
+import montagemImg from '../assets/images/home-services-montagem.jpg';
+import manutencaoImg from '../assets/images/home-services-manutencao.jpg';
+import upgradeImg from '../assets/images/home-services-upgrade.jpg';
+import notebookImg from '../assets/images/home-services-manutencaonotebook.jpg';
+import backupImg from '../assets/images/home-services-backup.jpg';
+import montagemPcsImg from '../assets/images/home-serviceshardware-montagempcs.jpg';
+import customBuildImg from '../assets/images/home-serviceshardware-montagempersonalizada.jpg';
+
+export interface SiteImageEntry {
+  image: ImageMetadata;
+  alt: string;
+}
+
 export interface GalleryItem {
   id: string;
   title: string;
   category: string;
-  src: string;
+  image: ImageMetadata;
   alt: string;
 }
 
 /**
- * Mapeamento centralizado de imagens do site.
- * Para substituir pelas fotografias reais da RECUPERATECH (em WebP ou AVIF),
- * basta colocar os arquivos em public/images/ e atualizar o caminho `src` abaixo.
+ * Mapeamento centralizado das imagens reais da RECUPERATECH.
+ * Todas as imagens em src/assets/images/ são otimizadas automaticamente pelo Astro (WebP/lazy-load).
  */
 export const SITE_IMAGES = {
   hero: {
-    src: '/images/hero-pc-gamer.svg',
+    image: heroPcImg,
     alt: 'Computador gamer com gabinete preto e iluminação vermelha em ambiente escuro profissional',
   },
   montagem: {
-    src: '/images/montagem-bancada.svg',
+    image: montagemImg,
     alt: 'Montagem técnica de componentes em placa-mãe sobre bancada profissional da RECUPERATECH',
   },
   manutencao: {
-    src: '/images/manutencao-limpeza.svg',
+    image: manutencaoImg,
     alt: 'Computador desktop aberto sobre bancada técnica para limpeza interna e revisão',
   },
   upgrade: {
-    src: '/images/upgrade-hardware.svg',
+    image: upgradeImg,
     alt: 'Unidade SSD NVMe e módulos de memória RAM para upgrade de desempenho',
   },
   notebook: {
-    src: '/images/manutencao-notebook.svg',
+    image: notebookImg,
     alt: 'Notebook aberto em bancada técnica com ferramentas de precisão para manutenção',
   },
+  backup: {
+    image: backupImg,
+    alt: 'Backup e diagnóstico de armazenamento para proteção e recuperação de dados',
+  },
+  montagemPcs: {
+    image: montagemPcsImg,
+    alt: 'Computador montado e configurado com foco em organização interna e estabilidade',
+  },
   custom: {
-    src: '/images/personalizacao-watercooler.svg',
+    image: customBuildImg,
     alt: 'Gabinete personalizado com water cooler, organização de cabos e iluminação vermelha e branca',
   },
-} as const;
+} as const satisfies Record<string, SiteImageEntry>;
 
 export const GALLERY_ITEMS: GalleryItem[] = [
   {
     id: 'gal-1',
     title: 'Setup Gamer com Iluminação Vermelha',
     category: 'Montagem Personalizada',
-    src: SITE_IMAGES.hero.src,
-    alt: 'Ilustração técnica de computador gamer com gabinete preto e iluminação vermelha',
+    image: SITE_IMAGES.hero.image,
+    alt: SITE_IMAGES.hero.alt,
   },
   {
     id: 'gal-2',
     title: 'Montagem em Bancada Técnica',
     category: 'Montagem de PCs',
-    src: SITE_IMAGES.montagem.src,
-    alt: 'Instalação de processador e componentes em placa-mãe sobre bancada',
+    image: SITE_IMAGES.montagem.image,
+    alt: SITE_IMAGES.montagem.alt,
   },
   {
     id: 'gal-3',
-    title: 'Limpeza Interna e Troca de Pasta Térmica',
+    title: 'Limpeza Interna e Manutenção',
     category: 'Manutenção Preventiva',
-    src: SITE_IMAGES.manutencao.src,
-    alt: 'Interior de computador desktop em procedimento de limpeza técnica',
+    image: SITE_IMAGES.manutencao.image,
+    alt: SITE_IMAGES.manutencao.alt,
   },
   {
     id: 'gal-4',
     title: 'Upgrade de SSD NVMe e Memória RAM',
     category: 'Upgrades de Hardware',
-    src: SITE_IMAGES.upgrade.src,
-    alt: 'Componentes de armazenamento SSD NVMe e memória RAM em destaque',
+    image: SITE_IMAGES.upgrade.image,
+    alt: SITE_IMAGES.upgrade.alt,
   },
   {
     id: 'gal-5',
     title: 'Assistência Técnica para Notebooks',
     category: 'Manutenção de Notebooks',
-    src: SITE_IMAGES.notebook.src,
-    alt: 'Notebook aberto sobre manta antiestática com ferramentas técnicas',
+    image: SITE_IMAGES.notebook.image,
+    alt: SITE_IMAGES.notebook.alt,
   },
   {
     id: 'gal-6',
     title: 'Water Cooler e Organização de Cabos',
     category: 'Personalização',
-    src: SITE_IMAGES.custom.src,
-    alt: 'Gabinete equipado com water cooler e cabeamento organizado',
+    image: SITE_IMAGES.custom.image,
+    alt: SITE_IMAGES.custom.alt,
   },
 ];

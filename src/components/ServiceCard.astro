@@ -11,26 +11,26 @@ const { service, categoryId } = Astro.props;
 const whatsappUrl = buildWhatsAppUrl(service.whatsappMessage);
 ---
 
-<article class="service-detail-card">
-  <div class="service-detail-card__head">
-    <span class="service-detail-card__badge" aria-hidden="true"></span>
-    <h3 class="service-detail-card__title">{service.name}</h3>
+<article class="service-card">
+  <div class="service-card__head">
+    <span class="service-card__badge" aria-hidden="true"></span>
+    <h3 class="service-card__title">{service.name}</h3>
   </div>
 
-  <p class="service-detail-card__desc">{service.description}</p>
+  <p class="service-card__desc">{service.description}</p>
 
-  <dl class="service-detail-card__meta">
+  <dl class="service-card__meta">
     <div>
-      <dt>Problema que resolve</dt>
-      <dd>{service.problemSolved}</dd>
+      <dt class="service-card__meta-term">Problema que resolve</dt>
+      <dd class="service-card__meta-desc">{service.problemSolved}</dd>
     </div>
     <div>
-      <dt>Benefício esperado</dt>
-      <dd>{service.expectedBenefit}</dd>
+      <dt class="service-card__meta-term">Benefício esperado</dt>
+      <dd class="service-card__meta-desc">{service.expectedBenefit}</dd>
     </div>
   </dl>
 
-  <div class="service-detail-card__footer">
+  <div class="service-card__footer">
     <a
       href={whatsappUrl}
       target="_blank"
@@ -46,7 +46,12 @@ const whatsappUrl = buildWhatsAppUrl(service.whatsappMessage);
 </article>
 
 <style>
-  .service-detail-card {
+  /**
+   * Bloco: .service-card
+   * Card técnico individual exibido nas categorias da página de Serviços.
+   * Elementos: __head, __badge, __title, __desc, __meta, __meta-term, __meta-desc, __footer
+   */
+  .service-card {
     background-color: var(--color-white-pure);
     border: 1px solid var(--color-gray-200);
     border-radius: var(--radius-md);
@@ -57,18 +62,18 @@ const whatsappUrl = buildWhatsAppUrl(service.whatsappMessage);
     transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
   }
 
-  .service-detail-card:hover {
+  .service-card:hover {
     border-color: var(--color-red);
     box-shadow: var(--shadow-sm);
   }
 
-  .service-detail-card__head {
+  .service-card__head {
     display: flex;
     align-items: center;
     gap: 0.65rem;
   }
 
-  .service-detail-card__badge {
+  .service-card__badge {
     flex-shrink: 0;
     width: 10px;
     height: 18px;
@@ -76,18 +81,18 @@ const whatsappUrl = buildWhatsAppUrl(service.whatsappMessage);
     transform: skewX(-20deg);
   }
 
-  .service-detail-card__title {
+  .service-card__title {
     font-size: 1.08rem;
     color: var(--color-black);
   }
 
-  .service-detail-card__desc {
+  .service-card__desc {
     font-size: 0.925rem;
     color: var(--color-text-muted);
     line-height: 1.55;
   }
 
-  .service-detail-card__meta {
+  .service-card__meta {
     margin: 0;
     padding-top: 0.75rem;
     border-top: 1px solid var(--color-gray-100);
@@ -97,18 +102,18 @@ const whatsappUrl = buildWhatsAppUrl(service.whatsappMessage);
     font-size: 0.85rem;
   }
 
-  .service-detail-card__meta dt {
+  .service-card__meta-term {
     font-weight: 700;
     color: var(--color-black);
     margin-bottom: 0.1rem;
   }
 
-  .service-detail-card__meta dd {
+  .service-card__meta-desc {
     margin: 0;
     color: var(--color-text-muted);
   }
 
-  .service-detail-card__footer {
+  .service-card__footer {
     margin-top: auto;
     padding-top: 0.5rem;
   }

@@ -1,9 +1,28 @@
 /* ==========================================================================
-   RECUPERATECH — Design System & Global Styles
-   Paleta oficial: Vermelho #FC0203 | Preto #010101 | Branco #F7F7F7
+   RECUPERATECH — Design System & Estilos Globais (Metodologia BEM)
+   ==========================================================================
+   Convenção BEM adotada neste projeto:
+   - Bloco:       .nome-do-bloco
+   - Elemento:    .nome-do-bloco__elemento
+   - Modificador: .nome-do-bloco--modificador | .nome-do-bloco__elemento--modificador
+
+   Índice:
+   1. Design Tokens (Variáveis CSS)
+   2. Reset e Base
+   3. Utilitários de Acessibilidade
+   4. Layout e Sistema de Grid (.container, .section, .grid)
+   5. Tipografia e Cabeçalhos de Seção (.eyebrow, .accent-bar)
+   6. Botões (.btn)
+   7. Navegação Estrutural e Cabeçalho de Página (.breadcrumb, .page-hero)
+   8. Conteúdo Editorial (.prose)
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   1. Design Tokens
+   Paleta oficial alinhada à identidade visual: #FC0203 | #010101 | #F7F7F7
+   -------------------------------------------------------------------------- */
 :root {
+  /* Cores da marca e superfícies */
   --color-red: #FC0203;
   --color-red-dark: #D40001;
   --color-red-soft: rgba(252, 2, 3, 0.1);
@@ -11,6 +30,8 @@
   --color-surface-dark: #0D0D0F;
   --color-surface-dark-2: #16161A;
   --color-border-dark: rgba(247, 247, 247, 0.12);
+
+  /* Tons claros e textos */
   --color-white: #F7F7F7;
   --color-white-pure: #FFFFFF;
   --color-gray-100: #ECECEE;
@@ -22,20 +43,27 @@
   --color-text-light: #F7F7F7;
   --color-text-light-muted: #B4B4BC;
 
+  /* Tipografia */
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-display: 'Manrope', 'Inter', system-ui, -apple-system, sans-serif;
 
+  /* Dimensões e espaçamentos */
   --container-max: 1200px;
   --header-height: 74px;
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-lg: 12px;
+
+  /* Sombras e transições */
   --shadow-sm: 0 2px 8px rgba(1, 1, 1, 0.06);
   --shadow-md: 0 10px 30px rgba(1, 1, 1, 0.1);
   --shadow-red: 0 8px 24px rgba(252, 2, 3, 0.28);
   --transition-fast: 180ms ease;
 }
 
+/* --------------------------------------------------------------------------
+   2. Reset e Base
+   -------------------------------------------------------------------------- */
 *,
 *::before,
 *::after {
@@ -48,10 +76,12 @@ html {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Respeita a preferência do usuário por movimento reduzido (acessibilidade) */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
@@ -87,12 +117,35 @@ button {
   cursor: pointer;
 }
 
-/* Focus accessibility */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+}
+
+p {
+  margin: 0;
+}
+
+/* Destaque de foco visível para navegação por teclado */
 :focus-visible {
   outline: 2px solid var(--color-red);
   outline-offset: 3px;
 }
 
+/* --------------------------------------------------------------------------
+   3. Utilitários de Acessibilidade
+   -------------------------------------------------------------------------- */
+
+/**
+ * Bloco: .skip-link
+ * Link oculto visualmente até receber foco via teclado, permitindo pular o menu.
+ */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -110,7 +163,30 @@ button {
   border-radius: var(--radius-sm);
 }
 
-/* Layout Containers */
+/**
+ * Utilitário: .sr-only
+ * Oculta conteúdo visualmente mantendo leitura por leitores de tela.
+ */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   4. Layout e Sistema de Grid (BEM)
+   -------------------------------------------------------------------------- */
+
+/**
+ * Bloco: .container
+ * Centraliza o conteúdo com largura máxima controlada e respiro lateral mobile-first.
+ */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -118,8 +194,32 @@ button {
   padding-inline: 1.25rem;
 }
 
+/**
+ * Bloco: .section
+ * Seção padrão de página com espaçamento vertical consistente e variações de fundo.
+ * Modificadores: --compact, --dark, --surface-dark, --light, --white, --diag-bg, --lazy
+ * Elementos: __header, __header--center, __title, __lead, __cta
+ */
 .section {
-  padding-block: 4.5rem;
+  padding-block: 3.25rem;
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-block: 4.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding-block: 5.5rem;
+  }
+}
+
+/* Lazy-rendering nativo para seções abaixo da dobra: evita travamentos no mobile */
+.section--lazy {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 650px;
 }
 
 .section--compact {
@@ -146,19 +246,105 @@ button {
   color: var(--color-text-dark);
 }
 
-/* Typography */
-h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  margin: 0;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 800;
+/* Textura diagonal sutil inspirada na geometria da logo */
+.section--diag-bg {
+  background-image: repeating-linear-gradient(
+    -24deg,
+    rgba(252, 2, 3, 0.04) 0px,
+    rgba(252, 2, 3, 0.04) 1px,
+    transparent 1px,
+    transparent 28px
+  );
 }
 
-p {
-  margin: 0;
+.section__header {
+  max-width: 680px;
+  margin-bottom: 2.5rem;
 }
 
+.section__header--center {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section__header--center .eyebrow {
+  justify-content: center;
+}
+
+.section__title {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  margin-bottom: 0.85rem;
+}
+
+.section__lead {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  max-width: 60ch;
+}
+
+.section--dark .section__lead,
+.section--surface-dark .section__lead {
+  color: var(--color-text-light-muted);
+}
+
+.section__cta {
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+/**
+ * Bloco: .grid
+ * Sistema de colunas responsivo mobile-first.
+ * Modificadores: --2 (2 colunas), --3 (3 colunas), --4 (4 colunas)
+ */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.grid > * {
+  min-width: 0;
+}
+
+.grid--4 {
+  gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .grid--3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .grid--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Tipografia e Detalhes Geométricos (BEM)
+   -------------------------------------------------------------------------- */
+
+/**
+ * Bloco: .eyebrow
+ * Rótulo categórico acima do título principal da seção, com traço diagonal vermelho.
+ */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -180,42 +366,15 @@ p {
   transform: skewX(-24deg);
 }
 
-.section-header {
-  max-width: 680px;
-  margin-bottom: 2.5rem;
-}
-
-.section-header--center {
-  margin-inline: auto;
-  text-align: center;
-}
-
-.section-header--center .eyebrow {
-  justify-content: center;
-}
-
-.section-title {
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
-  margin-bottom: 0.85rem;
-}
-
-.section-lead {
-  font-size: 1.05rem;
-  color: var(--color-text-muted);
-  max-width: 60ch;
-}
-
-.section--dark .section-lead,
-.section--surface-dark .section-lead {
-  color: var(--color-text-light-muted);
-}
-
-/* Geometric Diagonal Accents (Logo-inspired) */
-.diag-accent-bar {
+/**
+ * Bloco: .accent-bar
+ * Barra decorativa diagonal sob títulos de destaque institucional.
+ */
+.accent-bar {
   position: relative;
 }
 
-.diag-accent-bar::after {
+.accent-bar::after {
   content: '';
   display: block;
   width: 56px;
@@ -225,28 +384,31 @@ p {
   margin-top: 1rem;
 }
 
-.diag-grid-bg {
-  background-image: repeating-linear-gradient(
-    -24deg,
-    rgba(252, 2, 3, 0.04) 0px,
-    rgba(252, 2, 3, 0.04) 1px,
-    transparent 1px,
-    transparent 28px
-  );
-}
+/* --------------------------------------------------------------------------
+   6. Botões (BEM)
+   -------------------------------------------------------------------------- */
 
-/* Buttons */
+/**
+ * Bloco: .btn
+ * Botão base reutilizável para CTAs e links de ação.
+ * Modificadores: --primary, --secondary-dark, --secondary-light, --outline-red, --sm, --full
+ */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
+  min-height: 44px;
   padding: 0.85rem 1.45rem;
   font-size: 0.9375rem;
   font-weight: 700;
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
-  transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
   text-align: center;
   line-height: 1.2;
 }
@@ -299,53 +461,19 @@ p {
   font-size: 0.875rem;
 }
 
-/* Cards & Grids */
-.grid-2 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
+.btn--full {
+  width: 100%;
 }
 
-.grid-3 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-}
+/* --------------------------------------------------------------------------
+   7. Breadcrumb e Cabeçalho de Página Interna (BEM)
+   -------------------------------------------------------------------------- */
 
-.grid-4 {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.25rem;
-}
-
-@media (min-width: 640px) {
-  .grid-2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 768px) {
-  .grid-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .section {
-    padding-block: 5.5rem;
-  }
-  .grid-3 {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .grid-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-
-/* Breadcrumbs */
+/**
+ * Bloco: .breadcrumb
+ * Trilha de navegação hierárquica para SEO e orientação do visitante.
+ * Elementos: __link, __separator, __current
+ */
 .breadcrumb {
   display: flex;
   flex-wrap: wrap;
@@ -356,17 +484,25 @@ p {
   margin-bottom: 1rem;
 }
 
-.breadcrumb a:hover {
+.breadcrumb__link:hover {
   color: var(--color-white-pure);
   text-decoration: underline;
 }
 
-.breadcrumb span[aria-current='page'] {
+.breadcrumb__separator {
+  opacity: 0.65;
+}
+
+.breadcrumb__current {
   color: var(--color-white-pure);
   font-weight: 600;
 }
 
-/* Page Hero Header */
+/**
+ * Bloco: .page-hero
+ * Cabeçalho padrão das páginas internas (Sobre nós, Serviços, Contato, Privacidade).
+ * Elementos: __title, __subtitle
+ */
 .page-hero {
   background-color: var(--color-black);
   color: var(--color-text-light);
@@ -387,7 +523,14 @@ p {
   max-width: 62ch;
 }
 
-/* Prose (Privacy policy & institutional text) */
+/* --------------------------------------------------------------------------
+   8. Conteúdo Editorial (.prose)
+   -------------------------------------------------------------------------- */
+
+/**
+ * Bloco: .prose
+ * Estilização tipográfica para textos longos e documentos legais (Política de Privacidade).
+ */
 .prose {
   max-width: 78ch;
 }
@@ -417,16 +560,4 @@ p {
 
 .prose li + li {
   margin-top: 0.4rem;
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
 }

@@ -23,6 +23,10 @@ const { items } = Astro.props;
 </div>
 
 <style>
+  /**
+   * Bloco: .faq-list
+   * Container vertical centralizado dos itens de perguntas frequentes.
+   */
   .faq-list {
     display: flex;
     flex-direction: column;
@@ -31,6 +35,11 @@ const { items } = Astro.props;
     margin-inline: auto;
   }
 
+  /**
+   * Bloco: .faq-item
+   * Acordeão nativo (<details>) com indicação visual de abertura.
+   * Elementos: __question, __icon, __answer
+   */
   .faq-item {
     background-color: var(--color-white-pure);
     border: 1px solid var(--color-gray-200);

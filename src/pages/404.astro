@@ -10,7 +10,7 @@ const whatsappUrl = buildWhatsAppUrl();
   description="A página solicitada não foi encontrada no site da RECUPERATECH."
   noindex={true}
 >
-  <section class="section section--dark diag-grid-bg not-found">
+  <section class="section section--dark section--diag-bg not-found">
     <div class="container not-found__inner">
       <span class="not-found__code">404</span>
       <h1 class="not-found__title">Página não encontrada</h1>
@@ -37,6 +37,11 @@ const whatsappUrl = buildWhatsAppUrl();
 </BaseLayout>
 
 <style>
+  /**
+   * Bloco: .not-found
+   * Página de erro 404 com redirecionamento claro para Home, Serviços e WhatsApp.
+   * Elementos: __inner, __code, __title, __desc, __actions
+   */
   .not-found {
     min-height: 60vh;
     display: flex;

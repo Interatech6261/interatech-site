@@ -66,7 +66,7 @@ export const HOME_SERVICE_CARDS = [
     description:
       'Instalação limpa do sistema operacional, remoção de vírus, organização de programas e pacotes Office com licença legítima.',
     href: '/servicos/#software-e-otimizacao',
-    imageKey: 'custom',
+    imageKey: 'montagemPcs',
     whatsappMessage:
       'Olá! Gostaria de solicitar um orçamento para formatação e otimização de computador.',
   },
@@ -76,7 +76,7 @@ export const HOME_SERVICE_CARDS = [
     description:
       'Cópia segura de arquivos, grandes volumes e diagnóstico de armazenamento para lidar com falhas e perdas.',
     href: '/servicos/#backup-e-recuperacao-de-dados',
-    imageKey: 'upgrade',
+    imageKey: 'backup',
     whatsappMessage:
       'Olá! Gostaria de informações sobre backup e recuperação de dados.',
   },

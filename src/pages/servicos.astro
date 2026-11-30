@@ -37,25 +37,25 @@ const servicesSchema = {
   ]}
   extraSchemas={[servicesSchema]}
 >
-  <section class="page-hero diag-grid-bg">
+  <section class="page-hero section--diag-bg">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Serviços</span>
+        <a href="/" class="breadcrumb__link">Home</a>
+        <span class="breadcrumb__separator" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Serviços</span>
       </nav>
       <h1 class="page-hero__title">Serviços Técnicos RECUPERATECH</h1>
       <p class="page-hero__subtitle">
         Soluções completas em montagem, upgrades, manutenção preventiva, software, notebooks, backup e diagnóstico técnico em Volta Redonda - RJ.
       </p>
 
-      <nav class="category-pills" aria-label="Atalhos para categorias de serviços">
+      <nav class="category-nav" aria-label="Atalhos para categorias de serviços">
         {SERVICE_CATEGORIES.map((cat) => (
-          <a href={`#${cat.id}`} class="category-pill">
+          <a href={`#${cat.id}`} class="category-nav__pill">
             {cat.shortTitle}
           </a>
         ))}
-        <a href="#solucoes-combinadas" class="category-pill category-pill--accent">
+        <a href="#solucoes-combinadas" class="category-nav__pill category-nav__pill--accent">
           Soluções combinadas
         </a>
       </nav>
@@ -68,14 +68,18 @@ const servicesSchema = {
     return (
       <section
         id={category.id}
-        class:list={['section', isAltBg ? 'section--white' : 'section--light']}
+        class:list={[
+          'section',
+          isAltBg ? 'section--white' : 'section--light',
+          index > 0 && 'section--lazy',
+        ]}
       >
         <div class="container">
           <div class="category-header">
             <div>
               <span class="eyebrow">{category.code}</span>
-              <h2 class="section-title">{category.title}</h2>
-              <p class="section-lead">{category.summary}</p>
+              <h2 class="section__title">{category.title}</h2>
+              <p class="section__lead">{category.summary}</p>
             </div>
             <a
               href={categoryWhatsappUrl}
@@ -90,7 +94,7 @@ const servicesSchema = {
             </a>
           </div>
 
-          <div class="grid-3">
+          <div class="grid grid--3">
             {category.services.map((service) => (
               <ServiceCard service={service} categoryId={category.id} />
             ))}
@@ -101,17 +105,17 @@ const servicesSchema = {
   })}
 
   <!-- Soluções combinadas -->
-  <section id="solucoes-combinadas" class="section section--dark diag-grid-bg">
+  <section id="solucoes-combinadas" class="section section--dark section--diag-bg">
     <div class="container">
-      <div class="section-header">
+      <div class="section__header">
         <span class="eyebrow">Atendimentos integrados</span>
-        <h2 class="section-title">Soluções combinadas</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Soluções combinadas</h2>
+        <p class="section__lead">
           Combinações frequentes para resolver mais de uma necessidade técnica em uma única avaliação em bancada.
         </p>
       </div>
 
-      <div class="grid-2">
+      <div class="grid grid--2">
         {COMBINED_SOLUTIONS.map((sol) => {
           const solWhatsappUrl = buildWhatsAppUrl(sol.whatsappMessage);
           return (
@@ -146,14 +150,20 @@ const servicesSchema = {
 </BaseLayout>
 
 <style>
-  .category-pills {
+  /**
+   * Bloco: .category-nav
+   * Navegação rápida em âncoras para as categorias A–G e Soluções Combinadas.
+   * Elemento:    __pill
+   * Modificador: __pill--accent
+   */
+  .category-nav {
     margin-top: 1.75rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem;
   }
 
-  .category-pill {
+  .category-nav__pill {
     display: inline-flex;
     align-items: center;
     padding: 0.45rem 0.9rem;
@@ -163,19 +173,26 @@ const servicesSchema = {
     background-color: var(--color-surface-dark-2);
     color: var(--color-text-light-muted);
     border: 1px solid var(--color-border-dark);
-    transition: border-color var(--transition-fast), color var(--transition-fast), background-color var(--transition-fast);
+    transition:
+      border-color var(--transition-fast),
+      color var(--transition-fast),
+      background-color var(--transition-fast);
   }
 
-  .category-pill:hover {
+  .category-nav__pill:hover {
     border-color: var(--color-red);
     color: var(--color-white-pure);
   }
 
-  .category-pill--accent {
+  .category-nav__pill--accent {
     border-color: rgba(252, 2, 3, 0.55);
     color: var(--color-white-pure);
   }
 
+  /**
+   * Bloco: .category-header
+   * Cabeçalho de cada categoria com título, descrição e botão CTA contextualizado.
+   */
   .category-header {
     display: flex;
     flex-direction: column;
@@ -192,6 +209,11 @@ const servicesSchema = {
     }
   }
 
+  /**
+   * Bloco: .combined-card
+   * Cartão de destaque para serviços combinados em fundo escuro.
+   * Elementos: __title, __desc
+   */
   .combined-card {
     background-color: var(--color-surface-dark-2);
     border: 1px solid var(--color-border-dark);

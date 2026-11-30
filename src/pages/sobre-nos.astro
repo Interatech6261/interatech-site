@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
@@ -35,12 +36,12 @@ const pillars = [
     { name: 'Sobre nós', url: '/sobre-nos/' },
   ]}
 >
-  <section class="page-hero diag-grid-bg">
+  <section class="page-hero section--diag-bg">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Sobre nós</span>
+        <a href="/" class="breadcrumb__link">Home</a>
+        <span class="breadcrumb__separator" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Sobre nós</span>
       </nav>
       <h1 class="page-hero__title">Sobre a RECUPERATECH</h1>
       <p class="page-hero__subtitle">
@@ -50,10 +51,10 @@ const pillars = [
   </section>
 
   <section class="section section--white">
-    <div class="container about-grid">
-      <div class="about-content">
+    <div class="container about">
+      <div class="about__content">
         <span class="eyebrow">Quem somos</span>
-        <h2 class="section-title diag-accent-bar">
+        <h2 class="section__title accent-bar">
           RECUPERATECH — Uma marca do {SITE_CONFIG.group}
         </h2>
         <p>
@@ -66,7 +67,7 @@ const pillars = [
           Nosso compromisso é oferecer soluções técnicas bem executadas, com orientação clara na escolha de componentes e transparência em cada etapa do atendimento.
         </p>
 
-        <div class="about-actions">
+        <div class="about__actions">
           <a href="/servicos/" class="btn btn--secondary-light">
             Conhecer nossos serviços
           </a>
@@ -84,12 +85,17 @@ const pillars = [
         </div>
       </div>
 
-      <div class="about-media">
-        <img
-          src={SITE_IMAGES.montagem.src}
-          alt={SITE_IMAGES.montagem.alt}
-          width="800"
-          height="600"
+      <div class="about__media">
+        <Image
+          class="about__img"
+          src={SITE_IMAGES.montagemPcs.image}
+          alt={SITE_IMAGES.montagemPcs.alt}
+          width={800}
+          height={600}
+          widths={[400, 800]}
+          sizes="(max-width: 959px) 100vw, 48vw"
+          format="webp"
+          quality={82}
           loading="lazy"
           decoding="async"
         />
@@ -99,15 +105,15 @@ const pillars = [
 
   <section class="section section--light">
     <div class="container">
-      <div class="section-header">
+      <div class="section__header">
         <span class="eyebrow">Nossa forma de trabalhar</span>
-        <h2 class="section-title">Compromisso técnico do contato inicial à entrega</h2>
-        <p class="section-lead">
+        <h2 class="section__title">Compromisso técnico do contato inicial à entrega</h2>
+        <p class="section__lead">
           Unimos conhecimento em hardware e software para indicar apenas o que faz sentido para o seu equipamento.
         </p>
       </div>
 
-      <div class="grid-2">
+      <div class="grid grid--2">
         {pillars.map((pillar) => (
           <div class="pillar-card">
             <h3 class="pillar-card__title">{pillar.title}</h3>
@@ -129,7 +135,12 @@ const pillars = [
 </BaseLayout>
 
 <style>
-  .about-grid {
+  /**
+   * Bloco: .about
+   * Seção institucional de apresentação da empresa e relação com o Grupo INTERATECH.
+   * Elementos: __content, __actions, __media, __img
+   */
+  .about {
     display: grid;
     grid-template-columns: 1fr;
     gap: 2.5rem;
@@ -137,13 +148,13 @@ const pillars = [
   }
 
   @media (min-width: 960px) {
-    .about-grid {
+    .about {
       grid-template-columns: 1.05fr 0.95fr;
       gap: 3.5rem;
     }
   }
 
-  .about-content {
+  .about__content {
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -151,29 +162,34 @@ const pillars = [
     font-size: 1.02rem;
   }
 
-  .about-content strong {
+  .about__content strong {
     color: var(--color-black);
   }
 
-  .about-actions {
+  .about__actions {
     margin-top: 0.75rem;
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
   }
 
-  .about-media {
+  .about__media {
     border-radius: var(--radius-lg);
     overflow: hidden;
     border: 1px solid var(--color-gray-200);
     background-color: var(--color-black);
   }
 
-  .about-media img {
+  .about__img {
     width: 100%;
     height: auto;
   }
 
+  /**
+   * Bloco: .pillar-card
+   * Cartão de pilar operacional com borda lateral vermelha em destaque.
+   * Elementos: __title, __desc
+   */
   .pillar-card {
     background-color: var(--color-white-pure);
     border: 1px solid var(--color-gray-200);

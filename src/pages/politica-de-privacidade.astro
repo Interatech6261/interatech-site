@@ -12,12 +12,12 @@ import { SITE_CONFIG } from '../config/site';
     { name: 'Política de Privacidade', url: '/politica-de-privacidade/' },
   ]}
 >
-  <section class="page-hero diag-grid-bg">
+  <section class="page-hero section--diag-bg">
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/">Home</a>
-        <span aria-hidden="true">/</span>
-        <span aria-current="page">Política de Privacidade</span>
+        <a href="/" class="breadcrumb__link">Home</a>
+        <span class="breadcrumb__separator" aria-hidden="true">/</span>
+        <span class="breadcrumb__current" aria-current="page">Política de Privacidade</span>
       </nav>
       <h1 class="page-hero__title">Política de Privacidade</h1>
       <p class="page-hero__subtitle">
@@ -28,8 +28,8 @@ import { SITE_CONFIG } from '../config/site';
 
   <section class="section section--white">
     <div class="container">
-      <article class="prose">
-        <p class="privacy-notice">
+      <article class="prose privacy-policy">
+        <p class="privacy-policy__notice">
           <strong>Aviso importante para revisão antes da publicação definitiva:</strong> os campos marcados entre colchetes abaixo devem ser preenchidos com os dados societários, de controlador e prazos oficiais da empresa antes de colocar o site em produção.
         </p>
 
@@ -67,13 +67,8 @@ import { SITE_CONFIG } from '../config/site';
 
         <h2>4. Cookies e gestão de consentimento</h2>
         <p>
-          Cookies são pequenos arquivos armazenados no navegador para lembrar preferências e melhorar a experiência de uso. Ao acessar o site pela primeira vez, você pode <strong>aceitar todos</strong>, <strong>rejeitar cookies opcionais</strong> ou <strong>personalizar</strong> suas preferências por categoria:
+          Cookies são pequenos arquivos armazenados no navegador para lembrar preferências e melhorar a experiência de uso. Ao acessar o site pela primeira vez, você pode <strong>aceitar todos</strong> os cookies ou <strong>rejeitar cookies opcionais</strong>, mantendo apenas os essenciais para o funcionamento básico do site e registro da sua escolha.
         </p>
-        <ul>
-          <li><strong>Cookies essenciais:</strong> indispensáveis para o funcionamento básico do site e para salvar sua escolha de privacidade.</li>
-          <li><strong>Cookies de análise:</strong> utilizados apenas com seu consentimento para métricas agregadas de uso.</li>
-          <li><strong>Cookies de publicidade:</strong> utilizados apenas com seu consentimento para mensuração de campanhas.</li>
-        </ul>
         <p>
           Você pode alterar ou revogar sua escolha a qualquer momento clicando em <em>"Preferências de cookies"</em> no rodapé de qualquer página.
         </p>
@@ -121,7 +116,12 @@ import { SITE_CONFIG } from '../config/site';
 </BaseLayout>
 
 <style>
-  .privacy-notice {
+  /**
+   * Bloco: .privacy-policy
+   * Estilização complementar para a página de Política de Privacidade.
+   * Elemento: __notice (caixa de aviso de revisão editorial pré-publicação)
+   */
+  .privacy-policy__notice {
     padding: 1rem 1.25rem;
     background-color: var(--color-gray-100);
     border-left: 4px solid var(--color-red);

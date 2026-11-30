@@ -20,10 +20,10 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
               ? currentPath === '/'
               : currentPath.startsWith(link.href);
           return (
-            <li>
+            <li class="site-nav__item">
               <a
                 href={link.href}
-                class:list={['site-nav__link', { 'is-active': isActive }]}
+                class:list={['site-nav__link', { 'site-nav__link--active': isActive }]}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {link.label}
@@ -61,7 +61,7 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
     </div>
   </div>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Gaveta de navegação mobile -->
   <div id="mobile-nav-drawer" class="mobile-drawer" hidden>
     <nav aria-label="Navegação mobile">
       <ul class="mobile-drawer__list">
@@ -71,10 +71,10 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
               ? currentPath === '/'
               : currentPath.startsWith(link.href);
           return (
-            <li>
+            <li class="mobile-drawer__item">
               <a
                 href={link.href}
-                class:list={['mobile-drawer__link', { 'is-active': isActive }]}
+                class:list={['mobile-drawer__link', { 'mobile-drawer__link--active': isActive }]}
                 aria-current={isActive ? 'page' : undefined}
               >
                 {link.label}
@@ -88,8 +88,7 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
           href={whatsappHeaderUrl}
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn--primary"
-          style="width: 100%;"
+          class="btn btn--primary btn--full"
           data-track="whatsapp_click"
           data-cta-position="mobile_menu"
           data-service-category="geral"
@@ -120,6 +119,11 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
 </script>
 
 <style>
+  /**
+   * Bloco: .site-header
+   * Cabeçalho fixo (sticky) responsivo com marca, navegação e CTA principal.
+   * Elementos: __inner, __brand, __actions, __cta
+   */
   .site-header {
     position: sticky;
     top: 0;
@@ -141,6 +145,22 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
     flex-shrink: 0;
   }
 
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .site-header__cta {
+    display: none;
+  }
+
+  /**
+   * Bloco: .site-nav
+   * Menu horizontal exibido em telas desktop (>= 1024px).
+   * Elementos:   __list, __item, __link
+   * Modificador: __link--active
+   */
   .site-nav {
     display: none;
   }
@@ -165,11 +185,11 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
   }
 
   .site-nav__link:hover,
-  .site-nav__link.is-active {
+  .site-nav__link--active {
     color: var(--color-white-pure);
   }
 
-  .site-nav__link.is-active::after {
+  .site-nav__link--active::after {
     content: '';
     position: absolute;
     left: 0;
@@ -179,16 +199,11 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
     background-color: var(--color-red);
   }
 
-  .site-header__actions {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-  }
-
-  .site-header__cta {
-    display: none;
-  }
-
+  /**
+   * Bloco: .mobile-menu-toggle
+   * Botão hambúrguer acessível para abertura da gaveta em dispositivos móveis.
+   * Elemento: __bar
+   */
   .mobile-menu-toggle {
     display: inline-flex;
     flex-direction: column;
@@ -209,6 +224,12 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
     background-color: var(--color-white);
   }
 
+  /**
+   * Bloco: .mobile-drawer
+   * Painel expansível de navegação para smartphones e tablets.
+   * Elementos:   __list, __item, __link, __cta
+   * Modificador: __link--active
+   */
   .mobile-drawer {
     background-color: var(--color-surface-dark);
     border-top: 1px solid var(--color-border-dark);
@@ -229,7 +250,7 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
     border-bottom: 1px solid var(--color-border-dark);
   }
 
-  .mobile-drawer__link.is-active {
+  .mobile-drawer__link--active {
     color: var(--color-white-pure);
     border-bottom-color: var(--color-red);
   }
@@ -248,6 +269,7 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
     .site-nav {
       display: block;
     }
+
     .mobile-menu-toggle,
     .mobile-drawer {
       display: none !important;
