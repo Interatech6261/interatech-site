@@ -115,6 +115,38 @@ const whatsappHeaderUrl = buildWhatsAppUrl();
         expanded ? 'Abrir menu de navegação' : 'Fechar menu de navegação'
       );
     });
+
+    var prefetchedRoutes = new Set();
+
+    function prefetchRoute(event) {
+      var source = event.target instanceof Element ? event.target : null;
+      var anchor = source && source.closest('a[href]');
+      if (!anchor || (anchor.target && anchor.target !== '_self') || anchor.hasAttribute('download')) return;
+
+      var url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin || url.pathname === window.location.pathname) return;
+
+      var connection = navigator.connection;
+      if (
+        connection &&
+        (connection.saveData || connection.effectiveType === 'slow-2g' || connection.effectiveType === '2g')
+      ) {
+        return;
+      }
+
+      var route = url.pathname + url.search;
+      if (prefetchedRoutes.has(route)) return;
+      prefetchedRoutes.add(route);
+
+      var hint = document.createElement('link');
+      hint.rel = 'prefetch';
+      hint.href = route;
+      document.head.appendChild(hint);
+    }
+
+    document.addEventListener('pointerover', prefetchRoute, { passive: true });
+    document.addEventListener('focusin', prefetchRoute);
+    document.addEventListener('pointerdown', prefetchRoute, { passive: true });
   })();
 </script>
 
