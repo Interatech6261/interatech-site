@@ -1,12 +1,12 @@
 import type { ImageMetadata } from 'astro';
-import heroPcImg from '../assets/images/home-pc.jpg';
-import montagemImg from '../assets/images/home-services-montagem.jpg';
-import manutencaoImg from '../assets/images/home-services-manutencao.jpg';
-import upgradeImg from '../assets/images/home-services-upgrade.jpg';
-import notebookImg from '../assets/images/home-services-manutencaonotebook.jpg';
-import backupImg from '../assets/images/home-services-backup.jpg';
-import montagemPcsImg from '../assets/images/home-serviceshardware-montagempcs.jpg';
-import customBuildImg from '../assets/images/home-serviceshardware-montagempersonalizada.jpg';
+import heroPcImg from '../assets/images/home-pc.webp';
+import montagemImg from '../assets/images/home-services-montagem.webp';
+import manutencaoImg from '../assets/images/home-services-manutencao.webp';
+import upgradeImg from '../assets/images/home-services-upgrade.webp';
+import notebookImg from '../assets/images/home-services-manutencaonotebook.webp';
+import backupImg from '../assets/images/home-services-backup.webp';
+import montagemPcsImg from '../assets/images/home-serviceshardware-montagempcs.webp';
+import customBuildImg from '../assets/images/home-serviceshardware-montagempersonalizada.webp';
 
 export interface SiteImageEntry {
   image: ImageMetadata;
