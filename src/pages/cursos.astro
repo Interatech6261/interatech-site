@@ -2,16 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { buildWhatsAppUrl } from '../config/site';
-
-const categories = [
-  { id:'informatica', title:'Informática', courses:['Informática Básica','Windows','Word','Excel','PowerPoint','Internet'] },
-  { id:'dados', title:'Excel e Dados', courses:['Excel Básico','Excel Avançado','Excel Profissional','Power BI','Análise de Dados'] },
-  { id:'ia', title:'Inteligência Artificial', courses:['ChatGPT','IA aplicada','Venda com IA','IA para produtividade','IA para profissionais'] },
-  { id:'design', title:'Design e Criação', courses:['Canva','Canva Avançado','Photoshop','Illustrator','Design Digital'] },
-  { id:'projetos', title:'Projetos e Engenharia', courses:['AutoCAD 2D','AutoCAD 3D','SketchUp','Revit','SolidWorks'] },
-  { id:'programacao', title:'Programação', courses:['Lógica de Programação','HTML','CSS','Java','Python','Vue.js'] },
-  { id:'administracao', title:'Administração', courses:['Administração','Secretariado','Gestão de Pessoas','Rotinas Administrativas'] },
-];
+import categories from '../data/courses.json';
 ---
 
 <BaseLayout

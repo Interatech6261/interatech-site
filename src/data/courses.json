@@ -1,0 +1,118 @@
+[
+  {
+    "id": "administrativo",
+    "title": "Área Administrativa",
+    "courses": [
+      "Auxiliar Administrativo",
+      "Rotinas Administrativas",
+      "Gestão de Pessoas",
+      "Gestão Financeira",
+      "Administração Contábil",
+      "Auxiliar Bancário",
+      "Secretariado",
+      "Empreendedorismo",
+      "Administração Financeira",
+      "Departamento Pessoal",
+      "Contabilidade",
+      "Matemática Financeira",
+      "Propaganda e Marketing",
+      "Marketing Digital",
+      "Criação de Conteúdo para Mídias Sociais"
+    ]
+  },
+  {
+    "id": "informatica-office",
+    "title": "Informática e Pacote Office",
+    "courses": [
+      "Informática Profissionalizante",
+      "Windows",
+      "Word",
+      "Excel Básico",
+      "Excel Avançado",
+      "PowerPoint",
+      "Internet",
+      "Digitação",
+      "Pacote Office",
+      "Informática para o Mercado de Trabalho",
+      "Informática para Primeiro Emprego"
+    ]
+  },
+  {
+    "id": "tecnologia-dados",
+    "title": "Tecnologia e Dados",
+    "courses": [
+      "Excel Avançado",
+      "Power BI",
+      "Banco de Dados",
+      "Lógica de Programação",
+      "Programação",
+      "Desenvolvimento de Sites",
+      "Desenvolvimento Web",
+      "Programação Mobile",
+      "PHP",
+      "Java",
+      "C#",
+      "HTML5 + CSS3",
+      "WordPress",
+      "UML"
+    ]
+  },
+  {
+    "id": "design-criacao",
+    "title": "Design e Criação",
+    "courses": [
+      "CorelDRAW",
+      "Photoshop",
+      "Illustrator",
+      "InDesign",
+      "Designer Gráfico",
+      "Criação de Conteúdo para Mídias Sociais"
+    ]
+  },
+  {
+    "id": "engenharia-arquitetura-projetos",
+    "title": "Engenharia, Arquitetura e Projetos",
+    "courses": [
+      "AutoCAD",
+      "Revit",
+      "SketchUp",
+      "SolidWorks",
+      "Promob",
+      "3D Studio Max"
+    ]
+  },
+  {
+    "id": "ia-novas-tecnologias",
+    "title": "Inteligência Artificial e Novas Tecnologias",
+    "courses": [
+      "Inteligência Artificial",
+      "Aplicações de IA",
+      "Automação e Tecnologia",
+      "Programação aplicada à tecnologia"
+    ]
+  },
+  {
+    "id": "games-desenvolvimento",
+    "title": "Games e Desenvolvimento",
+    "courses": [
+      "Desenvolvimento de Games",
+      "Unity",
+      "Games com HTML + Android",
+      "Lógica de Programação",
+      "Programação Orientada a Objetos"
+    ]
+  },
+  {
+    "id": "formacoes-kids",
+    "title": "Formações Kids",
+    "courses": [
+      "Informática para Crianças",
+      "Windows",
+      "Word",
+      "Excel",
+      "PowerPoint",
+      "Internet",
+      "Digitação"
+    ]
+  }
+]
