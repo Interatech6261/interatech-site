@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
-import heroImage from '../assets/images/home-pc.webp';
+import heroImage from '../assets/images/home-serviceshardware-montagempersonalizada.webp';
 
 const coursesUrl = buildWhatsAppUrl('Olá! Acessei o site da INTERATECH e gostaria de conhecer os cursos disponíveis.');
 const consultUrl = buildWhatsAppUrl('Olá! Gostaria de solicitar uma consultoria gratuita para descobrir quais cursos são mais adequados aos meus objetivos.');
@@ -15,7 +15,7 @@ const areas = [
   { title: 'Inteligência Artificial', desc: 'Use ferramentas de IA para criar, estudar, trabalhar e aumentar sua produtividade.', items: ['ChatGPT', 'IA aplicada', 'IA para produtividade', 'Venda com IA'], image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=82' },
   { title: 'Design e Criação', desc: 'Crie projetos visuais, edite imagens e produza conteúdos profissionais.', items: ['Canva', 'Photoshop', 'Illustrator', 'Design Digital'], image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=82' },
   { title: 'Projetos e Engenharia', desc: 'Desenvolva competências em desenho técnico e modelagem profissional.', items: ['AutoCAD 2D', 'AutoCAD 3D', 'SketchUp', 'Revit', 'SolidWorks'], image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=82' },
-  { title: 'Programação', desc: 'Construa o raciocínio lógico para criar aplicações, sites e soluções digitais.', items: ['Lógica', 'HTML', 'CSS', 'Java', 'Python', 'Vue.js'], image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=82' },
+  { title: 'Programação', desc: 'Construa o raciocínio lógico para criar aplicações, sites e soluções digitais.', items: ['Lógica', 'HTML', 'CSS', 'Java', 'Python', 'JavaScript'], image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=82' },
   { title: 'Administração', desc: 'Fortaleça conhecimentos essenciais para rotinas corporativas e profissionais.', items: ['Administração', 'Secretariado', 'Gestão de Pessoas', 'Rotinas Administrativas'], image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=82' },
 ];
 
@@ -86,7 +86,7 @@ const faqSchema = {
       </div>
       <div class="hero__media">
         <div class="hero__image-frame">
-          <Image class="hero__img" src={heroImage} alt="Ambiente moderno de tecnologia preparado para aprendizagem" width={900} height={600} widths={[480,768,900]} sizes="(max-width:859px) 100vw,48vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+          <Image class="hero__img" src={heroImage} alt="Profissional montando um computador em uma bancada de trabalho" width={900} height={600} widths={[480,768,900]} sizes="(max-width:859px) 100vw,48vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
         </div>
         <div class="hero__note">
           <span class="hero__note-label">Aprendizado com propósito</span>
