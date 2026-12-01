@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://recuperatech.com.br',
+  site: 'https://interatech.com.br',
   trailingSlash: 'always',
   integrations: [
     sitemap({

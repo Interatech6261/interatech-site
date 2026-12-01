@@ -1,855 +1,312 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import GalleryGrid from '../components/GalleryGrid.astro';
-import FaqAccordion from '../components/FaqAccordion.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
-import { HOME_SERVICE_CARDS } from '../data/services';
-import { SITE_IMAGES } from '../data/gallery';
-import { HOME_FAQS } from '../data/faq';
+import heroImage from '../assets/images/home-pc.webp';
+
+const coursesUrl = buildWhatsAppUrl('Olá! Acessei o site da INTERATECH e gostaria de conhecer os cursos disponíveis.');
+const consultUrl = buildWhatsAppUrl('Olá! Gostaria de solicitar uma consultoria gratuita para descobrir quais cursos são mais adequados aos meus objetivos.');
+const visitUrl = buildWhatsAppUrl('Olá! Gostaria de agendar uma visita para conhecer a INTERATECH.');
+
+const areas = [
+  { title: 'Informática', desc: 'Computador, sistemas e ferramentas essenciais para estudar, trabalhar e se organizar.', items: ['Informática Básica', 'Windows', 'Word', 'Excel', 'PowerPoint', 'Internet'], image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=82' },
+  { title: 'Excel e Dados', desc: 'Organize informações, automatize tarefas e transforme dados em decisões.', items: ['Excel Básico', 'Excel Avançado', 'Power BI', 'Análise de Dados'], image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=82' },
+  { title: 'Inteligência Artificial', desc: 'Use ferramentas de IA para criar, estudar, trabalhar e aumentar sua produtividade.', items: ['ChatGPT', 'IA aplicada', 'IA para produtividade', 'Venda com IA'], image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=82' },
+  { title: 'Design e Criação', desc: 'Crie projetos visuais, edite imagens e produza conteúdos profissionais.', items: ['Canva', 'Photoshop', 'Illustrator', 'Design Digital'], image: 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=900&q=82' },
+  { title: 'Projetos e Engenharia', desc: 'Desenvolva competências em desenho técnico e modelagem profissional.', items: ['AutoCAD 2D', 'AutoCAD 3D', 'SketchUp', 'Revit', 'SolidWorks'], image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=82' },
+  { title: 'Programação', desc: 'Construa o raciocínio lógico para criar aplicações, sites e soluções digitais.', items: ['Lógica', 'HTML', 'CSS', 'Java', 'Python', 'Vue.js'], image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=82' },
+  { title: 'Administração', desc: 'Fortaleça conhecimentos essenciais para rotinas corporativas e profissionais.', items: ['Administração', 'Secretariado', 'Gestão de Pessoas', 'Rotinas Administrativas'], image: 'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=82' },
+];
+
+const highlights = [
+  { title: 'Excel', level: 'Do básico ao avançado', desc: 'Aprenda a organizar dados e ganhar produtividade em planilhas.', image: 'https://images.unsplash.com/photo-1543286386-713bdd548da4?auto=format&fit=crop&w=700&q=80' },
+  { title: 'Power BI', level: 'Análise de dados', desc: 'Transforme informações em relatórios e visualizações profissionais.', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80' },
+  { title: 'Inteligência Artificial', level: 'Aplicação prática', desc: 'Use ferramentas modernas para estudar, criar e trabalhar com eficiência.', image: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=700&q=80' },
+  { title: 'Informática', level: 'Formação essencial', desc: 'Desenvolva segurança e autonomia no uso do computador e seus softwares.', image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80' },
+  { title: 'AutoCAD', level: 'Projetos técnicos', desc: 'Aprenda a criar desenhos e projetos com ferramentas profissionais.', image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=700&q=80' },
+  { title: 'Programação', level: 'Tecnologia', desc: 'Inicie sua jornada desenvolvendo raciocínio lógico e aplicações.', image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=80' },
+];
+
+const differentials = [
+  ['Aulas práticas', 'Aprenda utilizando os programas e ferramentas em atividades reais.'],
+  ['Acompanhamento individualizado', 'Receba orientação respeitando seu ritmo e suas dificuldades.'],
+  ['Horários flexíveis', 'Organize os estudos de acordo com sua rotina e disponibilidade.'],
+  ['Formação personalizada', 'Identifique cursos adequados aos seus objetivos.'],
+  ['Professores e suporte', 'Conte com acompanhamento durante o processo de aprendizagem.'],
+  ['Diversas áreas', 'Informática, IA, programação, design e ferramentas profissionais.'],
+  ['Aprendizado progressivo', 'Avance do conhecimento básico para habilidades mais completas.'],
+  ['Foco profissional', 'Formações voltadas para competências usadas no mercado de trabalho.'],
+];
+
+const faqs = [
+  ['Quais cursos a INTERATECH oferece?', 'Oferecemos cursos em informática, produtividade, inteligência artificial, programação, design, projetos e áreas administrativas.'],
+  ['Preciso saber informática para começar?', 'Não. Existem formações para iniciantes e cursos para quem deseja avançar seus conhecimentos.'],
+  ['Como funcionam as aulas?', 'As aulas incluem atividades práticas e acompanhamento de acordo com a formação escolhida.'],
+  ['Posso escolher meus horários?', 'A escola trabalha com flexibilidade de horários, conforme disponibilidade.'],
+  ['Posso fazer mais de um curso?', 'Sim. É possível organizar uma formação com diferentes cursos, conforme seus objetivos.'],
+  ['Como saber quais cursos são ideais para mim?', 'Solicite uma consultoria gratuita pelo WhatsApp para receber uma orientação personalizada.'],
+  ['Posso visitar a escola?', 'Sim. Entre em contato para verificar e agendar uma visita.'],
+  ['Como faço minha matrícula?', 'Fale com nossa equipe pelo WhatsApp ou visite a escola para receber orientações.'],
+];
 
 const faqSchema = {
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: HOME_FAQS.map((item) => ({
+  mainEntity: faqs.map(([question, answer]) => ({
     '@type': 'Question',
-    name: item.question,
-    acceptedAnswer: {
-      '@type': 'Answer',
-      text: item.answer,
-    },
+    name: question,
+    acceptedAnswer: { '@type': 'Answer', text: answer },
   })),
 };
-
-const heroWhatsappUrl = buildWhatsAppUrl();
-const customBuildWhatsappUrl = buildWhatsAppUrl(
-  'Olá! Vim pelo site da RECUPERATECH e gostaria de solicitar um orçamento para montagem de computador.'
-);
-const upgradeWhatsappUrl = buildWhatsAppUrl(
-  'Olá! Quero melhorar o desempenho do meu computador e gostaria de consultar as opções de upgrade.'
-);
-const differentialsWhatsappUrl = buildWhatsAppUrl(
-  'Olá! Gostaria de conversar com a RECUPERATECH sobre uma avaliação técnica para o meu equipamento.'
-);
-
-const differentials = [
-  {
-    title: 'Soluções para diferentes necessidades',
-    desc: 'Atendimento estruturado para máquinas de uso pessoal, estudos, trabalho, escritório e setups gamer.',
-  },
-  {
-    title: 'Atendimento personalizado',
-    desc: 'Escutamos o seu objetivo e o comportamento do equipamento antes de indicar qualquer serviço.',
-  },
-  {
-    title: 'Avaliação técnica',
-    desc: 'Análise em bancada para identificar a real origem do problema e apresentar orçamento transparente.',
-  },
-  {
-    title: 'Orientação para escolha de componentes',
-    desc: 'Apoio técnico na seleção de peças compatíveis e equilibradas para o seu projeto ou upgrade.',
-  },
-  {
-    title: 'Montagem e manutenção de computadores',
-    desc: 'Execução cuidadosa na montagem, organização de cabos, limpeza interna e manutenção preventiva.',
-  },
-  {
-    title: 'Suporte em soluções de hardware e software',
-    desc: 'Cobertura integrada entre reparos físicos, upgrades, sistema operacional, otimização e backup.',
-  },
-];
-
-const steps = [
-  {
-    num: '01',
-    title: 'Entre em contato',
-    desc: 'Fale conosco pelo WhatsApp ou telefone e informe qual equipamento você utiliza.',
-  },
-  {
-    num: '02',
-    title: 'Explique sua necessidade',
-    desc: 'Descreva se deseja montar um PC, fazer um upgrade ou resolver uma falha específica.',
-  },
-  {
-    num: '03',
-    title: 'Receba a avaliação e o orçamento',
-    desc: 'Realizamos a análise técnica necessária e apresentamos o orçamento detalhado para sua análise.',
-  },
-  {
-    num: '04',
-    title: 'Aprove a execução do serviço',
-    desc: 'A execução do serviço só acontece após a sua aprovação expressa do orçamento apresentado.',
-  },
-];
 ---
 
 <BaseLayout
-  title="Montagem e Manutenção de PCs em Volta Redonda | RECUPERATECH"
-  description="Montagem de computadores, upgrades, manutenção de PCs e notebooks em Volta Redonda - RJ. Solicite seu orçamento à RECUPERATECH."
+  title="Cursos de Informática e Tecnologia em Volta Redonda | INTERATECH"
+  description="Conheça cursos profissionalizantes de informática, Excel, Power BI, inteligência artificial, programação, design e AutoCAD na INTERATECH em Volta Redonda - RJ."
   canonicalPath="/"
   extraSchemas={[faqSchema]}
 >
-  <!-- Seção 1 — Hero / Banner principal -->
   <section class="hero section--dark section--diag-bg">
     <div class="container hero__grid">
       <div class="hero__content">
-        <p class="hero__location">Atendimento em Volta Redonda - RJ.</p>
-        <h1 class="hero__title">SEU COMPUTADOR MERECE O MELHOR CUIDADO.</h1>
-        <p class="hero__subtitle">
-          Montagem, manutenção, upgrades e soluções em tecnologia para computadores e notebooks.
-        </p>
-
+        <p class="hero__location">Formação profissional em tecnologia</p>
+        <h1 class="hero__title">PREPARE-SE PARA AS OPORTUNIDADES DO FUTURO.</h1>
+        <p class="hero__subtitle">Aprenda informática, softwares profissionais, programação e inteligência artificial com aulas práticas, acompanhamento personalizado e uma formação pensada para seus objetivos.</p>
         <div class="hero__actions">
-          <a
-            href={heroWhatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--primary"
-            data-track="whatsapp_click"
-            data-cta-position="hero_primary"
-            data-service-category="geral"
-          >
-            Solicitar orçamento pelo WhatsApp
-          </a>
-          <a href="/servicos/" class="btn btn--secondary-dark">
-            Conhecer nossos serviços
-          </a>
+          <a href="/cursos/" class="btn btn--primary">Conheça nossos cursos</a>
+          <a href={coursesUrl} target="_blank" rel="noopener noreferrer" class="btn btn--secondary-dark">Fale com um consultor</a>
         </div>
-
-        <p class="hero__brand-note">
-          <strong>{SITE_CONFIG.name}</strong> — Uma marca do {SITE_CONFIG.group} · {SITE_CONFIG.address.neighborhood}
-        </p>
+        <ul class="hero__trust" aria-label="Principais vantagens">
+          <li>Cursos profissionalizantes</li>
+          <li>Aulas práticas</li>
+          <li>Horários flexíveis</li>
+          <li>Consultoria gratuita</li>
+        </ul>
       </div>
-
       <div class="hero__media">
-        <Image
-          class="hero__img"
-          src={SITE_IMAGES.hero.image}
-          alt={SITE_IMAGES.hero.alt}
-          width={900}
-          height={600}
-          widths={[480, 768, 900]}
-          sizes="(max-width: 959px) 100vw, 48vw"
-          format="webp"
-          quality={82}
-          loading="eager"
-          decoding="sync"
-          fetchpriority="high"
-        />
+        <Image src={heroImage} alt="Ambiente moderno de tecnologia preparado para aprendizagem" width={900} height={600} widths={[480,768,900]} sizes="(max-width:959px) 100vw,48vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
       </div>
     </div>
   </section>
 
-  <!-- Seção 2 — Apresentação -->
-  <section class="section section--white section--lazy">
+  <section class="section section--white">
     <div class="container intro">
       <div>
-        <span class="eyebrow">Especialistas em tecnologia</span>
-        <h2 class="section__title accent-bar">
-          Soluções técnicas para computadores e notebooks com foco em confiança e qualidade
-        </h2>
+        <span class="eyebrow">Conheça a INTERATECH</span>
+        <h2 class="section__title accent-bar">TECNOLOGIA QUE ABRE CAMINHOS.</h2>
       </div>
       <div class="intro__body">
-        <p>
-          A <strong>RECUPERATECH</strong>, marca integrante do <strong>Grupo INTERATECH</strong>, atua com montagem, manutenção, personalização, upgrades e assistência técnica para computadores e notebooks em Volta Redonda - RJ.
-        </p>
-        <p>
-          Nosso trabalho une diagnóstico técnico criterioso, transparência no orçamento e atenção aos detalhes em cada bancada, ajudando você a extrair o melhor do seu equipamento com segurança.
-        </p>
-        <div class="intro__cta">
-          <a href="/sobre-nos/" class="btn btn--secondary-light">
-            Conheça a RECUPERATECH
-          </a>
-        </div>
+        <p><strong>A INTERATECH Formação Profissional</strong> é uma escola especializada em capacitação tecnológica e profissional.</p>
+        <p>Oferecemos cursos de informática, ferramentas profissionais, inteligência artificial, programação e desenvolvimento de habilidades, com foco em aprendizado prático e acompanhamento próximo do aluno.</p>
+        <a href="/sobre-nos/" class="btn btn--secondary-light">Conheça a INTERATECH</a>
       </div>
     </div>
   </section>
 
-  <!-- Seção 3 — Principais serviços -->
-  <section class="section section--light section--lazy" id="principais-servicos">
+  <section class="section section--light" id="cursos">
     <div class="container">
       <div class="section__header">
-        <span class="eyebrow">Principais serviços</span>
-        <h2 class="section__title">Como podemos ajudar o seu equipamento</h2>
-        <p class="section__lead">
-          Conheça as principais áreas de atendimento da RECUPERATECH e acesse os detalhes de cada categoria.
-        </p>
+        <span class="eyebrow">Áreas de formação</span>
+        <h2 class="section__title">ENCONTRE O CAMINHO CERTO PARA VOCÊ.</h2>
+        <p class="section__lead">Conheça nossas áreas de formação e descubra novas possibilidades profissionais.</p>
       </div>
-
-      <div class="grid grid--3">
-        {HOME_SERVICE_CARDS.map((card) => {
-          const img = SITE_IMAGES[card.imageKey];
-          return (
-            <article class="home-service-card">
-              <div class="home-service-card__media">
-                <Image
-                  class="home-service-card__img"
-                  src={img.image}
-                  alt={img.alt}
-                  width={640}
-                  height={480}
-                  widths={[360, 640]}
-                  sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                  format="webp"
-                  quality={80}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div class="home-service-card__body">
-                <h3 class="home-service-card__title">{card.title}</h3>
-                <p class="home-service-card__desc">{card.description}</p>
-                <a href={card.href} class="home-service-card__link">
-                  Ver detalhes do serviço &rarr;
-                </a>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      <div class="section__cta">
-        <a href="/servicos/" class="btn btn--secondary-light">
-          Ver todos os serviços
-        </a>
+      <div class="area-grid">
+        {areas.map((area) => (
+          <article class="area-card">
+            <img class="area-card__image" src={area.image} alt={`${area.title} na INTERATECH`} loading="lazy" width="900" height="600" />
+            <div class="area-card__body">
+              <h3>{area.title}</h3>
+              <p>{area.desc}</p>
+              <ul>{area.items.map((item) => <li>{item}</li>)}</ul>
+              <a href="/cursos/" class="area-card__link">Conhecer cursos →</a>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Seção 4 — Montagem personalizada -->
-  <section class="section section--dark section--lazy">
+  <section class="section section--dark section--diag-bg">
     <div class="container split-feature">
       <div class="split-feature__media">
-        <Image
-          class="split-feature__img"
-          src={SITE_IMAGES.custom.image}
-          alt={SITE_IMAGES.custom.alt}
-          width={760}
-          height={570}
-          widths={[400, 760]}
-          sizes="(max-width: 959px) 100vw, 48vw"
-          format="webp"
-          quality={80}
-          loading="lazy"
-          decoding="async"
-        />
+        <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=82" alt="Alunos recebendo orientação em ambiente de aprendizagem" loading="lazy" />
       </div>
-
       <div class="split-feature__content">
-        <span class="eyebrow">Montagem personalizada</span>
-        <h2 class="section__title">Computadores montados sob medida para o seu objetivo</h2>
-        <p class="section__lead">
-          Orientamos a escolha de componentes compatíveis e executamos a montagem completa com atenção ao fluxo de ar e organização interna.
-        </p>
-
+        <span class="eyebrow">Formação personalizada</span>
+        <h2 class="section__title">SEU OBJETIVO.<br />SEU CAMINHO.<br />SUA FORMAÇÃO.</h2>
+        <p class="section__lead">Ajudamos você a identificar quais cursos fazem mais sentido para conquistar uma oportunidade, melhorar seu currículo ou iniciar uma nova carreira.</p>
         <ul class="check-list">
-          <li class="check-list__item">Computadores gamer</li>
-          <li class="check-list__item">Computadores para escritório</li>
-          <li class="check-list__item">Computadores para estudos e produtividade</li>
-          <li class="check-list__item">Computadores com water cooler e RGB</li>
-          <li class="check-list__item">Projetos personalizados conforme necessidade e orçamento</li>
+          <li>Formação de acordo com seus objetivos</li>
+          <li>Cursos combinados</li>
+          <li>Orientação profissional</li>
+          <li>Acompanhamento de aprendizagem</li>
+          <li>Plano de formação personalizado</li>
         </ul>
-
-        <a
-          href={customBuildWhatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--primary"
-          data-track="whatsapp_click"
-          data-cta-position="home_custom_build"
-          data-service-category="montagem"
-        >
-          Quero montar meu computador
-        </a>
+        <a href={consultUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Quero descobrir meu caminho</a>
       </div>
     </div>
   </section>
 
-  <!-- Seção 5 — Upgrades e manutenção -->
-  <section class="section section--white section--lazy">
-    <div class="container split-feature split-feature--reverse">
-      <div class="split-feature__media">
-        <Image
-          class="split-feature__img"
-          src={SITE_IMAGES.upgrade.image}
-          alt={SITE_IMAGES.upgrade.alt}
-          width={760}
-          height={570}
-          widths={[400, 760]}
-          sizes="(max-width: 959px) 100vw, 48vw"
-          format="webp"
-          quality={80}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
-
-      <div class="split-feature__content">
-        <span class="eyebrow">Upgrades e manutenção</span>
-        <h2 class="section__title">Mais fôlego e estabilidade para o seu computador atual</h2>
-        <p class="section__lead">
-          Nem sempre é necessário trocar de máquina. Avaliamos o seu equipamento para indicar atualizações e cuidados preventivos compatíveis com o seu hardware:
-        </p>
-
-        <ul class="check-list check-list--light">
-          <li class="check-list__item"><strong>Troca de HD por SSD:</strong> reduz o tempo de inicialização e agiliza a abertura de programas.</li>
-          <li class="check-list__item"><strong>Expansão de memória RAM:</strong> melhora a fluidez ao trabalhar com múltiplos aplicativos.</li>
-          <li class="check-list__item"><strong>Instalação de placas de vídeo:</strong> amplia a capacidade gráfica respeitando fonte e gabinete.</li>
-          <li class="check-list__item"><strong>Limpeza interna e troca de pasta térmica:</strong> favorece a dissipação de calor e preserva peças.</li>
-          <li class="check-list__item"><strong>Otimização e formatação:</strong> organiza o sistema operacional e remove arquivos ou programas indesejados.</li>
-        </ul>
-
-        <a
-          href={upgradeWhatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--primary"
-          data-track="whatsapp_click"
-          data-cta-position="home_upgrades"
-          data-service-category="upgrade"
-        >
-          Preciso melhorar meu computador
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Seção 6 — Por que escolher a RECUPERATECH? -->
-  <section class="section section--light section--lazy">
-    <div class="container">
-      <div class="section__header section__header--center">
-        <span class="eyebrow">Diferenciais</span>
-        <h2 class="section__title">Por que escolher a RECUPERATECH?</h2>
-        <p class="section__lead">
-          Trabalhamos com critérios técnicos claros e comunicação direta em cada etapa do atendimento.
-        </p>
-      </div>
-
-      <div class="grid grid--3">
-        {differentials.map((item) => (
-          <div class="diff-card">
-            <span class="diff-card__line" aria-hidden="true"></span>
-            <h3 class="diff-card__title">{item.title}</h3>
-            <p class="diff-card__desc">{item.desc}</p>
-          </div>
-        ))}
-      </div>
-
-      <div class="section__cta">
-        <a
-          href={differentialsWhatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn btn--primary"
-          data-track="whatsapp_click"
-          data-cta-position="home_differentials"
-          data-service-category="geral"
-        >
-          Solicitar avaliação técnica
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Seção 7 — Galeria de serviços -->
-  <section class="section section--dark section--lazy">
+  <section class="section section--white" id="diferenciais">
     <div class="container">
       <div class="section__header">
-        <span class="eyebrow">Áreas de atuação</span>
-        <h2 class="section__title">Galeria de serviços e hardware</h2>
-        <p class="section__lead">
-          Representação visual das frentes de montagem, manutenção preventiva, upgrades e assistência técnica para desktops e notebooks.
-        </p>
+        <span class="eyebrow">Vantagens</span>
+        <h2 class="section__title">POR QUE ESTUDAR NA INTERATECH?</h2>
       </div>
-
-      <GalleryGrid />
-    </div>
-  </section>
-
-  <!-- Seção 8 — Como funciona o atendimento? -->
-  <section class="section section--white section--lazy">
-    <div class="container">
-      <div class="section__header section__header--center">
-        <span class="eyebrow">Processo transparente</span>
-        <h2 class="section__title">Como funciona o atendimento?</h2>
-        <p class="section__lead">
-          Fluxo objetivo para você entender o problema, conhecer o orçamento e decidir com tranquilidade.
-        </p>
-      </div>
-
       <div class="grid grid--4">
-        {steps.map((step) => (
-          <div class="step-card">
-            <span class="step-card__num">{step.num}</span>
-            <h3 class="step-card__title">{step.title}</h3>
-            <p class="step-card__desc">{step.desc}</p>
-          </div>
+        {differentials.map(([title, desc]) => (
+          <article class="pillar-card"><h3>{title}</h3><p>{desc}</p></article>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- Seção 9 — Perguntas frequentes -->
-  <section class="section section--light section--lazy" id="perguntas-frequentes">
+  <section class="section section--light">
     <div class="container">
       <div class="section__header section__header--center">
-        <span class="eyebrow">Dúvidas comuns</span>
-        <h2 class="section__title">Perguntas frequentes</h2>
-        <p class="section__lead">
-          Respostas diretas sobre nossos serviços, atendimento em bancada e solicitação de orçamento.
-        </p>
+        <span class="eyebrow">Como começar</span>
+        <h2 class="section__title">COMEÇAR É MAIS SIMPLES DO QUE VOCÊ IMAGINA.</h2>
       </div>
-
-      <FaqAccordion items={HOME_FAQS} />
+      <div class="grid grid--4">
+        {[
+          ['01','Converse com a gente','Conte seus objetivos, dúvidas e o que deseja aprender.'],
+          ['02','Descubra os cursos ideais','Identifique as formações que fazem sentido para seu momento.'],
+          ['03','Conheça a escola','Agende uma visita e receba uma orientação personalizada.'],
+          ['04','Comece a estudar','Organize seus horários e inicie sua jornada de aprendizagem.'],
+        ].map(([num,title,desc]) => (
+          <article class="step-card"><span>{num}</span><h3>{title}</h3><p>{desc}</p></article>
+        ))}
+      </div>
+      <div class="section__cta"><a href={visitUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Agendar uma visita</a></div>
     </div>
   </section>
 
-  <!-- Seção 10 — Localização -->
-  <section class="section section--white section--lazy" id="localizacao">
-    <div class="container location">
+  <section class="section section--white">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">Ambiente de aprendizagem</span>
+        <h2 class="section__title">UM AMBIENTE PREPARADO PARA O SEU DESENVOLVIMENTO.</h2>
+        <p class="section__lead">Conheça um ambiente voltado à prática, aos estudos e à preparação profissional.</p>
+      </div>
+      <div class="gallery-grid">
+        <img class="gallery-grid__item gallery-grid__item--large" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=82" alt="Estudante utilizando computador" loading="lazy" />
+        <img class="gallery-grid__item" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=82" alt="Alunos estudando juntos" loading="lazy" />
+        <img class="gallery-grid__item" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=82" alt="Acompanhamento individual em ambiente de aprendizagem" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container">
+      <div class="section__header">
+        <span class="eyebrow">Cursos em destaque</span>
+        <h2 class="section__title">CONHECIMENTOS QUE FAZEM A DIFERENÇA.</h2>
+      </div>
+      <div class="course-grid">
+        {highlights.map((course) => (
+          <article class="course-card">
+            <img src={course.image} alt={course.title} loading="lazy" width="700" height="460" />
+            <div class="course-card__body">
+              <span class="course-card__level">{course.level}</span>
+              <h3>{course.title}</h3>
+              <p>{course.desc}</p>
+              <div class="course-card__actions">
+                <a href="/cursos/" class="btn btn--secondary-light btn--sm">Saiba mais</a>
+                <a href={buildWhatsAppUrl(`Olá! Tenho interesse no curso de ${course.title} e gostaria de receber mais informações.`)} target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Consultar</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="container faq-layout">
+      <div><span class="eyebrow">Dúvidas frequentes</span><h2 class="section__title accent-bar">TIRE SUAS DÚVIDAS.</h2></div>
+      <div class="faq-list">
+        {faqs.map(([question, answer]) => (
+          <details><summary>{question}</summary><p>{answer}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--light">
+    <div class="container contact-teaser">
       <div>
-        <span class="eyebrow">Onde estamos</span>
-        <h2 class="section__title">Atendimento em Volta Redonda - RJ</h2>
-        <p class="section__lead">
-          Visite nossa unidade na Vila Santa Cecília ou entre em contato pelo WhatsApp antes de trazer o seu equipamento.
-        </p>
-
-        <div class="location__info">
-          <p><strong class="location__brand">{SITE_CONFIG.fullTitle}</strong></p>
-          <p>{SITE_CONFIG.address.full}</p>
-          <p>
-            Telefone / WhatsApp:{' '}
-            <a
-              href={SITE_CONFIG.phone.href}
-              class="location__phone-link"
-              data-track="phone_click"
-              data-cta-position="home_location"
-            >
-              {SITE_CONFIG.phone.display}
-            </a>
-          </p>
-        </div>
-
-        <div class="location__actions">
-          <a
-            href={SITE_CONFIG.maps.queryUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--secondary-light"
-          >
-            Abrir no Google Maps
-          </a>
-          <a
-            href={heroWhatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--outline-red"
-            data-track="whatsapp_click"
-            data-cta-position="home_location"
-            data-service-category="geral"
-          >
-            Falar no WhatsApp
-          </a>
-        </div>
+        <span class="eyebrow">Contato</span>
+        <h2 class="section__title">SEU PRÓXIMO PASSO COMEÇA AQUI.</h2>
+        <p class="section__lead">Converse com nossa equipe, tire suas dúvidas e descubra quais cursos podem ajudar você a alcançar seus objetivos.</p>
       </div>
-
-      <div class="location__map">
-        <iframe
-          class="location__iframe"
-          title="Mapa de localização da RECUPERATECH em Volta Redonda - RJ"
-          src={SITE_CONFIG.maps.embedUrl}
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          allowfullscreen
-        ></iframe>
+      <div class="contact-teaser__details">
+        <strong>{SITE_CONFIG.fullTitle}</strong>
+        <span>Telefone: {SITE_CONFIG.phone.display}</span>
+        <span>Volta Redonda - RJ</span>
+        <span>Segunda a sexta: 08h às 21h</span>
+        <span>Sábado: 08h às 14h</span>
+        <div class="contact-teaser__actions">
+          <a href={coursesUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Falar no WhatsApp</a>
+          <a href={SITE_CONFIG.phone.href} class="btn btn--secondary-light">Ligar agora</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- CTA final -->
-  <CtaBlock
-    title="SEU COMPUTADOR PRECISA DE ATENÇÃO?"
-    subtitle="Converse com a RECUPERATECH e encontre a solução ideal para seu equipamento."
-    buttonLabel="SOLICITAR ATENDIMENTO"
-    ctaPosition="home_final_cta"
-  />
+  <CtaBlock title="INVISTA EM VOCÊ. O CONHECIMENTO PODE ABRIR NOVAS POSSIBILIDADES." subtitle="Comece hoje a desenvolver habilidades que podem fazer a diferença na sua vida profissional." buttonLabel="FALE COM A INTERATECH" whatsappMessage="Olá! Gostaria de conversar com a INTERATECH sobre cursos profissionalizantes." ctaPosition="home_final_cta" secondaryLabel="CONHEÇA NOSSOS CURSOS" secondaryHref="/cursos/" />
 </BaseLayout>
 
 <style>
-  /* ------------------------------------------------------------------------
-     Bloco: .hero
-     Primeira dobra comercial com destaque de título, CTAs e fotografia/arte.
-     Elementos: __grid, __content, __location, __title, __subtitle,
-                __actions, __brand-note, __media, __img
-     ------------------------------------------------------------------------ */
-  .hero {
-    padding-block: 3.5rem 4rem;
-    border-bottom: 3px solid var(--color-red);
-  }
-
-  .hero__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    .hero {
-      padding-block: 4.75rem 5.25rem;
-    }
-
-    .hero__grid {
-      grid-template-columns: 1.05fr 0.95fr;
-    }
-  }
-
-  .hero__location {
-    display: inline-block;
-    font-size: 0.8rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--color-red);
-    margin-bottom: 0.85rem;
-  }
-
-  .hero__title {
-    font-size: clamp(2.1rem, 4.4vw, 3.45rem);
-    color: var(--color-white-pure);
-    margin-bottom: 1.1rem;
-  }
-
-  .hero__subtitle {
-    font-size: 1.125rem;
-    color: var(--color-text-light-muted);
-    max-width: 54ch;
-    margin-bottom: 1.85rem;
-  }
-
-  .hero__actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.9rem;
-    margin-bottom: 1.5rem;
-  }
-
-  @media (max-width: 480px) {
-    .hero__actions .btn {
-      width: 100%;
-    }
-  }
-
-  .hero__brand-note {
-    font-size: 0.875rem;
-    color: var(--color-text-light-muted);
-  }
-
-  .hero__media {
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border: 1px solid var(--color-border-dark);
-    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
-  }
-
-  .hero__img {
-    width: 100%;
-    height: auto;
-  }
-
-  /* ------------------------------------------------------------------------
-     Bloco: .intro
-     Seção de apresentação institucional em duas colunas.
-     Elementos: __body, __cta
-     ------------------------------------------------------------------------ */
-  .intro {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2rem;
-    align-items: start;
-  }
-
-  @media (min-width: 900px) {
-    .intro {
-      grid-template-columns: 1fr 1.1fr;
-      gap: 3.5rem;
-    }
-  }
-
-  .intro__body {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    color: var(--color-text-muted);
-    font-size: 1.02rem;
-  }
-
-  .intro__cta {
-    margin-top: 0.5rem;
-  }
-
-  /* ------------------------------------------------------------------------
-     Bloco: .home-service-card
-     Cards das 6 categorias principais de serviço na página inicial.
-     Elementos: __media, __img, __body, __title, __desc, __link
-     ------------------------------------------------------------------------ */
-  .home-service-card {
-    background-color: var(--color-white-pure);
-    border: 1px solid var(--color-gray-200);
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition:
-      transform var(--transition-fast),
-      border-color var(--transition-fast),
-      box-shadow var(--transition-fast);
-  }
-
-  .home-service-card:hover {
-    transform: translateY(-3px);
-    border-color: var(--color-red);
-    box-shadow: var(--shadow-md);
-  }
-
-  .home-service-card__media {
-    aspect-ratio: 4 / 3;
-    background-color: var(--color-black);
-    overflow: hidden;
-  }
-
-  .home-service-card__img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .home-service-card__body {
-    padding: 1.35rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-    flex: 1;
-  }
-
-  .home-service-card__title {
-    font-size: 1.15rem;
-    color: var(--color-black);
-  }
-
-  .home-service-card__desc {
-    font-size: 0.935rem;
-    color: var(--color-text-muted);
-  }
-
-  .home-service-card__link {
-    margin-top: auto;
-    padding-top: 0.5rem;
-    font-size: 0.9rem;
-    font-weight: 700;
-    color: var(--color-red);
-  }
-
-  .home-service-card__link:hover {
-    text-decoration: underline;
-  }
-
-  /* ------------------------------------------------------------------------
-     Bloco: .split-feature
-     Layout dividido 50/50 para seções de Montagem Personalizada e Upgrades.
-     Elementos:   __media, __img, __content
-     Modificador: --reverse (inverte a ordem da imagem no desktop)
-     ------------------------------------------------------------------------ */
-  .split-feature {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    .split-feature {
-      grid-template-columns: 1fr 1fr;
-      gap: 3.5rem;
-    }
-
-    .split-feature--reverse .split-feature__media {
-      order: 2;
-    }
-  }
-
-  .split-feature__media {
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border: 1px solid var(--color-border-dark);
-    background-color: var(--color-black);
-  }
-
-  .split-feature__img {
-    width: 100%;
-    height: auto;
-  }
-
-  /* ------------------------------------------------------------------------
-     Bloco: .check-list
-     Lista de benefícios com marcador geométrico diagonal vermelho.
-     Elemento:    __item
-     Modificador: --light (para uso sobre fundos claros)
-     ------------------------------------------------------------------------ */
-  .check-list {
-    list-style: none;
-    padding: 0;
-    margin: 1.5rem 0 2rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.7rem;
-  }
-
-  .check-list__item {
-    position: relative;
-    padding-left: 1.5rem;
-    color: var(--color-text-light-muted);
-  }
-
-  .check-list__item::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.52rem;
-    width: 10px;
-    height: 10px;
-    background-color: var(--color-red);
-    transform: skewX(-20deg);
-  }
-
-  .check-list--light .check-list__item {
-    color: var(--color-text-muted);
-  }
-
-  .check-list--light strong {
-    color: var(--color-black);
-  }
-
-  /* ------------------------------------------------------------------------
-     Bloco: .diff-card
-     Cards de diferenciais operacionais ("Por que escolher a RECUPERATECH?").
-     Elementos: __line, __title, __desc
-     ------------------------------------------------------------------------ */
-  .diff-card {
-    background-color: var(--color-white-pure);
-    border: 1px solid var(--color-gray-200);
-    border-radius: var(--radius-md);
-    padding: 1.5rem;
-  }
-
-  .diff-card__line {
-    display: block;
-    width: 28px;
-    height: 4px;
-    background-color: var(--color-red);
-    transform: skewX(-24deg);
-    margin-bottom: 1rem;
-  }
-
-  .diff-card__title {
-    font-size: 1.08rem;
-    color: var(--color-black);
-    margin-bottom: 0.5rem;
-  }
-
-  .diff-card__desc {
-    font-size: 0.925rem;
-    color: var(--color-text-muted);
-  }
-
-  /* ------------------------------------------------------------------------
-     Bloco: .step-card
-     Cartões numerados das 4 etapas do fluxo de atendimento.
-     Elementos: __num, __title, __desc
-     ------------------------------------------------------------------------ */
-  .step-card {
-    background-color: var(--color-white);
-    border: 1px solid var(--color-gray-200);
-    border-top: 3px solid var(--color-red);
-    border-radius: var(--radius-md);
-    padding: 1.5rem;
-  }
-
-  .step-card__num {
-    display: inline-block;
-    font-family: var(--font-display);
-    font-size: 1.6rem;
-    font-weight: 800;
-    color: var(--color-red);
-    margin-bottom: 0.65rem;
-  }
-
-  .step-card__title {
-    font-size: 1.08rem;
-    color: var(--color-black);
-    margin-bottom: 0.5rem;
-  }
-
-  .step-card__desc {
-    font-size: 0.92rem;
-    color: var(--color-text-muted);
-  }
-
-  /* ------------------------------------------------------------------------
-     Bloco: .location
-     Seção de endereço, ações de contato e mapa incorporado do Google Maps.
-     Elementos: __info, __brand, __phone-link, __actions, __map, __iframe
-     ------------------------------------------------------------------------ */
-  .location {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.25rem;
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    .location {
-      grid-template-columns: 0.95fr 1.05fr;
-    }
-  }
-
-  .location__info {
-    margin-top: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    color: var(--color-text-muted);
-  }
-
-  .location__brand {
-    color: var(--color-black);
-  }
-
-  .location__phone-link {
-    color: var(--color-red);
-    font-weight: 700;
-  }
-
-  .location__actions {
-    margin-top: 1.5rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-  }
-
-  .location__map {
-    border-radius: var(--radius-md);
-    overflow: hidden;
-    border: 1px solid var(--color-gray-200);
-    min-height: 320px;
-    background-color: var(--color-gray-100);
-  }
-
-  .location__iframe {
-    width: 100%;
-    height: 340px;
-    border: 0;
-    display: block;
+  .hero__trust { display:flex; flex-wrap:wrap; gap:.55rem 1.25rem; margin:1.5rem 0 0; padding:0; list-style:none; color:var(--color-text-light-muted); font-size:.86rem }
+  .hero__trust li { position:relative; padding-left:.9rem }
+  .hero__trust li::before { content:''; position:absolute; left:0; top:.58rem; width:.38rem; height:.38rem; border-radius:50%; background:var(--color-red) }
+  .intro { display:grid; grid-template-columns:1fr; gap:2.25rem; align-items:center }
+  .intro__body { display:flex; flex-direction:column; gap:1rem; color:var(--color-text-muted); max-width:620px }
+  .intro__body strong { color:var(--color-text-dark) }
+  .intro__body .btn { align-self:flex-start; margin-top:.35rem }
+  .area-grid { display:grid; grid-template-columns:1fr; gap:1.25rem }
+  .area-card { background:var(--color-white-pure); border:1px solid var(--color-gray-200); border-radius:var(--radius-lg); overflow:hidden }
+  .area-card__image { width:100%; height:220px; object-fit:cover }
+  .area-card__body { padding:1.35rem }
+  .area-card h3 { font-size:1.25rem; margin-bottom:.55rem }
+  .area-card p { color:var(--color-text-muted); min-height:3.2em }
+  .area-card ul { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.35rem .8rem; margin:1rem 0; padding-left:1rem; color:var(--color-gray-700); font-size:.88rem }
+  .area-card__link { color:var(--color-red-dark); font-weight:800; font-size:.9rem }
+  .grid--4 { grid-template-columns:1fr }
+  .pillar-card { padding:1.35rem; border:1px solid var(--color-gray-200); border-top:3px solid var(--color-red); border-radius:var(--radius-md); background:var(--color-white-pure) }
+  .pillar-card h3 { font-size:1.02rem; margin-bottom:.5rem }
+  .pillar-card p { color:var(--color-text-muted); font-size:.92rem }
+  .step-card { padding:1.35rem; background:var(--color-white-pure); border:1px solid var(--color-gray-200); border-radius:var(--radius-lg) }
+  .step-card span { display:inline-grid; place-items:center; width:2.25rem; height:2.25rem; margin-bottom:1rem; border-radius:50%; background:var(--color-red); color:white; font-weight:800 }
+  .step-card h3 { font-size:1.05rem; margin-bottom:.45rem }
+  .step-card p { color:var(--color-text-muted); font-size:.92rem }
+  .gallery-grid { display:grid; grid-template-columns:1fr; gap:1rem }
+  .gallery-grid__item { width:100%; height:260px; object-fit:cover; border-radius:var(--radius-lg) }
+  .course-grid { display:grid; grid-template-columns:1fr; gap:1.25rem }
+  .course-card { border:1px solid var(--color-gray-200); border-radius:var(--radius-lg); overflow:hidden; background:var(--color-white-pure) }
+  .course-card img { width:100%; height:210px; object-fit:cover }
+  .course-card__body { padding:1.25rem }
+  .course-card__level { display:inline-block; color:var(--color-red-dark); font-size:.75rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; margin-bottom:.5rem }
+  .course-card h3 { font-size:1.15rem; margin-bottom:.45rem }
+  .course-card p { color:var(--color-text-muted); font-size:.92rem; min-height:3em }
+  .course-card__actions { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1rem }
+  .faq-layout { display:grid; grid-template-columns:1fr; gap:2.25rem }
+  .faq-list details { border-bottom:1px solid var(--color-gray-200); padding:1rem 0 }
+  .faq-list summary { cursor:pointer; font-weight:750; list-style-position:inside }
+  .faq-list p { color:var(--color-text-muted); margin:.75rem 1.25rem 0 }
+  .contact-teaser { display:grid; grid-template-columns:1fr; gap:2rem; align-items:center }
+  .contact-teaser__details { display:flex; flex-direction:column; gap:.45rem; color:var(--color-text-muted) }
+  .contact-teaser__details strong { color:var(--color-text-dark); font-size:1.1rem; margin-bottom:.3rem }
+  .contact-teaser__actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:.75rem }
+  @media (min-width:640px) { .area-grid,.course-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } .grid--4 { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media (min-width:960px) {
+    .intro,.faq-layout,.contact-teaser { grid-template-columns:1fr 1fr }
+    .area-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
+    .grid--4 { grid-template-columns:repeat(4,minmax(0,1fr)) }
+    .gallery-grid { grid-template-columns:1.4fr 1fr; grid-template-rows:repeat(2,260px) }
+    .gallery-grid__item--large { grid-row:1/3; height:536px }
+    .gallery-grid__item { height:100% }
+    .course-grid { grid-template-columns:repeat(3,minmax(0,1fr)) }
   }
 </style>

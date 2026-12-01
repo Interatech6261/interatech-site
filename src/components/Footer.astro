@@ -10,14 +10,14 @@ const whatsappFooterUrl = buildWhatsAppUrl();
   <div class="container">
     <div class="site-footer__grid">
       <div class="site-footer__brand">
-        <a href="/" aria-label="RECUPERATECH — Página inicial">
+        <a href="/" aria-label="INTERATECH — Página inicial">
           <Logo variant="dark" size="md" />
         </a>
         <p class="site-footer__desc">
-          Montagem, manutenção e soluções técnicas para computadores e notebooks.
+          Educação tecnológica e formação profissional em informática e tecnologia.
         </p>
         <p class="site-footer__group-tag">
-          Uma marca do <strong>{SITE_CONFIG.group}</strong>
+          {SITE_CONFIG.fullTitle}
         </p>
       </div>
 
@@ -79,24 +79,10 @@ const whatsappFooterUrl = buildWhatsAppUrl();
         <h2 class="site-footer__heading">Redes Sociais e Atendimento</h2>
         <ul class="site-footer__list">
           <li>
-            <a
-              href={SITE_CONFIG.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="site-footer__link"
-            >
-              Instagram (@recuperatech.vr)
-            </a>
+            <a href="/cursos/" class="site-footer__link">Informática e Excel</a>
           </li>
           <li>
-            <a
-              href={SITE_CONFIG.social.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="site-footer__link"
-            >
-              Facebook (Recupera Tech)
-            </a>
+            <a href="/cursos/" class="site-footer__link">Tecnologia e programação</a>
           </li>
         </ul>
 

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBlock from '../components/CtaBlock.astro';
+import { buildWhatsAppUrl } from '../config/site';
+
+const categories = [
+  { id:'informatica', title:'Informática', courses:['Informática Básica','Windows','Word','Excel','PowerPoint','Internet'] },
+  { id:'dados', title:'Excel e Dados', courses:['Excel Básico','Excel Avançado','Excel Profissional','Power BI','Análise de Dados'] },
+  { id:'ia', title:'Inteligência Artificial', courses:['ChatGPT','IA aplicada','Venda com IA','IA para produtividade','IA para profissionais'] },
+  { id:'design', title:'Design e Criação', courses:['Canva','Canva Avançado','Photoshop','Illustrator','Design Digital'] },
+  { id:'projetos', title:'Projetos e Engenharia', courses:['AutoCAD 2D','AutoCAD 3D','SketchUp','Revit','SolidWorks'] },
+  { id:'programacao', title:'Programação', courses:['Lógica de Programação','HTML','CSS','Java','Python','Vue.js'] },
+  { id:'administracao', title:'Administração', courses:['Administração','Secretariado','Gestão de Pessoas','Rotinas Administrativas'] },
+];
+---
+
+<BaseLayout
+  title="Cursos de Informática, Excel, Power BI e Tecnologia | INTERATECH"
+  description="Confira as áreas de formação da INTERATECH em Volta Redonda: informática, Excel, dados, IA, design, programação, projetos e administração."
+  canonicalPath="/cursos/"
+  breadcrumbs={[{ name:'Home', url:'/' }, { name:'Cursos', url:'/cursos/' }]}
+>
+  <section class="page-hero section--diag-bg">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/" class="breadcrumb__link">Home</a><span>/</span><span>Cursos</span></nav>
+      <h1 class="page-hero__title">Cursos para desenvolver novas possibilidades</h1>
+      <p class="page-hero__subtitle">Conheça nossas áreas de formação e encontre o conhecimento que combina com seus objetivos.</p>
+      <nav class="category-nav" aria-label="Categorias de cursos">{categories.map((category)=><a href={`#${category.id}`}>{category.title}</a>)}</nav>
+    </div>
+  </section>
+
+  {categories.map((category,index) => (
+    <section id={category.id} class:list={['section', index % 2 ? 'section--white':'section--light']}>
+      <div class="container">
+        <div class="category-header">
+          <div><span class="eyebrow">Área de formação</span><h2 class="section__title">{category.title}</h2></div>
+          <a href={buildWhatsAppUrl(`Olá! Tenho interesse na área de ${category.title} e gostaria de receber mais informações sobre os cursos disponíveis.`)} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Consultar informações</a>
+        </div>
+        <div class="course-list">
+          {category.courses.map((course) => (
+            <article class="course-item">
+              <h3>{course}</h3>
+              <p>Consulte a formação disponível e descubra como ela pode contribuir para seus objetivos.</p>
+              <a href={buildWhatsAppUrl(`Olá! Tenho interesse no curso de ${course} e gostaria de receber mais informações.`)} target="_blank" rel="noopener noreferrer" class="course-item__link">Consultar curso →</a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBlock title="Não sabe por onde começar?" subtitle="Solicite uma consultoria gratuita e receba orientação personalizada sobre os cursos mais adequados." buttonLabel="QUERO UMA CONSULTORIA GRATUITA" whatsappMessage="Olá! Gostaria de solicitar uma consultoria gratuita para descobrir quais cursos são mais adequados aos meus objetivos." ctaPosition="courses_final_cta" secondaryLabel="Agendar uma visita" secondaryHref="/contato/" />
+</BaseLayout>
+
+<style>
+  .category-nav { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:1.5rem }
+  .category-nav a { padding:.45rem .85rem; border:1px solid var(--color-border-dark); border-radius:999px; color:var(--color-text-light-muted); font-size:.82rem; font-weight:700 }
+  .category-nav a:hover { color:white; border-color:var(--color-red) }
+  .category-header { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:1.25rem; margin-bottom:2rem }
+  .course-list { display:grid; grid-template-columns:1fr; gap:1rem }
+  .course-item { background:var(--color-white-pure); border:1px solid var(--color-gray-200); border-radius:var(--radius-md); padding:1.35rem }
+  .course-item h3 { font-size:1.08rem; margin-bottom:.45rem }
+  .course-item p { color:var(--color-text-muted); font-size:.92rem; margin-bottom:.75rem }
+  .course-item__link { color:var(--color-red-dark); font-weight:800; font-size:.88rem }
+  @media (min-width:640px) { .course-list { grid-template-columns:repeat(2,minmax(0,1fr)) } }
+  @media (min-width:900px) { .category-header { flex-direction:row; align-items:flex-end } .course-list { grid-template-columns:repeat(3,minmax(0,1fr)) } }
+</style>

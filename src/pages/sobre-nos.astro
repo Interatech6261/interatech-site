@@ -1,52 +1,22 @@
 ---
-import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBlock from '../components/CtaBlock.astro';
-import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
-import { SITE_IMAGES } from '../data/gallery';
+import { buildWhatsAppUrl } from '../config/site';
 
-const whatsappUrl = buildWhatsAppUrl();
-
-const pillars = [
-  {
-    title: 'Avaliação técnica transparente',
-    desc: 'Cada equipamento passa por análise em bancada para identificar a causa real do problema antes de qualquer recomendação.',
-  },
-  {
-    title: 'Execução mediante aprovação',
-    desc: 'Explicamos as opções técnicas disponíveis e só iniciamos o serviço após a aprovação do orçamento pelo cliente.',
-  },
-  {
-    title: 'Cuidado com hardware e dados',
-    desc: 'Trabalhamos com organização, ferramentas adequadas e atenção à integridade física e lógica dos equipamentos.',
-  },
-  {
-    title: 'Atendimento próximo e objetivo',
-    desc: 'Comunicação clara, sem termos complicados sem necessidade, para ajudar você a tomar a melhor decisão.',
-  },
-];
+const consultUrl = buildWhatsAppUrl('Olá! Gostaria de solicitar uma consultoria gratuita para descobrir quais cursos são mais adequados aos meus objetivos.');
 ---
 
 <BaseLayout
-  title="Conheça a RECUPERATECH | Grupo INTERATECH"
-  description="Conheça a RECUPERATECH, marca do Grupo INTERATECH especializada em montagem, manutenção, upgrade e assistência técnica de computadores e notebooks em Volta Redonda - RJ."
+  title="Sobre a INTERATECH | Formação Profissional em Tecnologia"
+  description="Conheça a INTERATECH Formação Profissional, escola de tecnologia com cursos práticos em informática, dados, inteligência artificial, programação, design e projetos."
   canonicalPath="/sobre-nos/"
-  breadcrumbs={[
-    { name: 'Home', url: '/' },
-    { name: 'Sobre nós', url: '/sobre-nos/' },
-  ]}
+  breadcrumbs={[{ name:'Home', url:'/' }, { name:'Sobre nós', url:'/sobre-nos/' }]}
 >
   <section class="page-hero section--diag-bg">
     <div class="container">
-      <nav class="breadcrumb" aria-label="Breadcrumb">
-        <a href="/" class="breadcrumb__link">Home</a>
-        <span class="breadcrumb__separator" aria-hidden="true">/</span>
-        <span class="breadcrumb__current" aria-current="page">Sobre nós</span>
-      </nav>
-      <h1 class="page-hero__title">Sobre a RECUPERATECH</h1>
-      <p class="page-hero__subtitle">
-        Especialização em montagem, manutenção, upgrades e soluções técnicas para computadores e notebooks em Volta Redonda - RJ.
-      </p>
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/" class="breadcrumb__link">Home</a><span>/</span><span>Sobre nós</span></nav>
+      <h1 class="page-hero__title">Sobre a INTERATECH</h1>
+      <p class="page-hero__subtitle">Uma escola preparada para transformar conhecimento em novas possibilidades profissionais.</p>
     </div>
   </section>
 
@@ -54,158 +24,43 @@ const pillars = [
     <div class="container about">
       <div class="about__content">
         <span class="eyebrow">Quem somos</span>
-        <h2 class="section__title accent-bar">
-          RECUPERATECH — Uma marca do {SITE_CONFIG.group}
-        </h2>
-        <p>
-          A <strong>RECUPERATECH</strong> integra o <strong>{SITE_CONFIG.group}</strong> com foco dedicado à montagem, manutenção, personalização, upgrades e assistência técnica de computadores e notebooks.
-        </p>
-        <p>
-          Atendemos clientes que precisam de um computador confiável para trabalhar, estudar, jogar ou produzir, além de quem enfrenta falhas, lentidão, aquecimento ou danos físicos no equipamento.
-        </p>
-        <p>
-          Nosso compromisso é oferecer soluções técnicas bem executadas, com orientação clara na escolha de componentes e transparência em cada etapa do atendimento.
-        </p>
-
+        <h2 class="section__title accent-bar">Educação tecnológica com foco em pessoas e objetivos</h2>
+        <p>A <strong>INTERATECH Formação Profissional</strong> é especializada em capacitação tecnológica e profissional para quem deseja desenvolver novas habilidades, ampliar seus conhecimentos ou iniciar uma nova trajetória.</p>
+        <p>Nosso ambiente combina aprendizagem prática, orientação individualizada e formações em áreas relevantes para a vida pessoal e profissional.</p>
         <div class="about__actions">
-          <a href="/servicos/" class="btn btn--secondary-light">
-            Conhecer nossos serviços
-          </a>
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn btn--primary"
-            data-track="whatsapp_click"
-            data-cta-position="about_page"
-            data-service-category="geral"
-          >
-            Solicitar orçamento
-          </a>
+          <a href="/cursos/" class="btn btn--secondary-light">Conhecer cursos</a>
+          <a href={consultUrl} target="_blank" rel="noopener noreferrer" class="btn btn--primary">Solicitar consultoria gratuita</a>
         </div>
       </div>
-
-      <div class="about__media">
-        <Image
-          class="about__img"
-          src={SITE_IMAGES.montagemPcs.image}
-          alt={SITE_IMAGES.montagemPcs.alt}
-          width={800}
-          height={600}
-          widths={[400, 800]}
-          sizes="(max-width: 959px) 100vw, 48vw"
-          format="webp"
-          quality={82}
-          loading="lazy"
-          decoding="async"
-        />
-      </div>
+      <img class="about__media" src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=82" alt="Alunos participando de atividades de aprendizagem" loading="lazy" />
     </div>
   </section>
 
   <section class="section section--light">
     <div class="container">
-      <div class="section__header">
-        <span class="eyebrow">Nossa forma de trabalhar</span>
-        <h2 class="section__title">Compromisso técnico do contato inicial à entrega</h2>
-        <p class="section__lead">
-          Unimos conhecimento em hardware e software para indicar apenas o que faz sentido para o seu equipamento.
-        </p>
-      </div>
-
+      <div class="section__header"><span class="eyebrow">Nossa proposta</span><h2 class="section__title">Conhecimento, prática e acompanhamento</h2></div>
       <div class="grid grid--2">
-        {pillars.map((pillar) => (
-          <div class="pillar-card">
-            <h3 class="pillar-card__title">{pillar.title}</h3>
-            <p class="pillar-card__desc">{pillar.desc}</p>
-          </div>
-        ))}
+        {[
+          ['Aprendizagem prática','Atividades voltadas para o uso real de programas, ferramentas e soluções digitais.'],
+          ['Orientação personalizada','Apoio para escolher uma formação coerente com sua rotina e seus objetivos.'],
+          ['Ambiente acolhedor','Um espaço preparado para aprender com confiança e receber apoio durante a jornada.'],
+          ['Desenvolvimento profissional','Conteúdos conectados às competências valorizadas em diferentes ambientes de trabalho.'],
+        ].map(([title,desc]) => <article class="pillar-card"><h3>{title}</h3><p>{desc}</p></article>)}
       </div>
     </div>
   </section>
 
-  <CtaBlock
-    title="Quer conversar sobre o seu computador ou notebook?"
-    subtitle="Fale diretamente com a equipe da RECUPERATECH pelo WhatsApp ou visite nossa unidade na Vila Santa Cecília."
-    buttonLabel="SOLICITAR ORÇAMENTO"
-    ctaPosition="about_final_cta"
-    secondaryLabel="Ver endereço e contato"
-    secondaryHref="/contato/"
-  />
+  <CtaBlock title="Sua próxima oportunidade pode começar com uma formação." subtitle="Converse com nossa equipe e descubra o caminho de aprendizagem mais adequado para você." buttonLabel="FALAR COM UM CONSULTOR" whatsappMessage="Olá! Gostaria de conhecer melhor a INTERATECH e receber orientação sobre cursos." ctaPosition="about_final_cta" secondaryLabel="Ver cursos" secondaryHref="/cursos/" />
 </BaseLayout>
 
 <style>
-  /**
-   * Bloco: .about
-   * Seção institucional de apresentação da empresa e relação com o Grupo INTERATECH.
-   * Elementos: __content, __actions, __media, __img
-   */
-  .about {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-    align-items: center;
-  }
-
-  @media (min-width: 960px) {
-    .about {
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 3.5rem;
-    }
-  }
-
-  .about__content {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    color: var(--color-text-muted);
-    font-size: 1.02rem;
-  }
-
-  .about__content strong {
-    color: var(--color-black);
-  }
-
-  .about__actions {
-    margin-top: 0.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.85rem;
-  }
-
-  .about__media {
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    border: 1px solid var(--color-gray-200);
-    background-color: var(--color-black);
-  }
-
-  .about__img {
-    width: 100%;
-    height: auto;
-  }
-
-  /**
-   * Bloco: .pillar-card
-   * Cartão de pilar operacional com borda lateral vermelha em destaque.
-   * Elementos: __title, __desc
-   */
-  .pillar-card {
-    background-color: var(--color-white-pure);
-    border: 1px solid var(--color-gray-200);
-    border-left: 4px solid var(--color-red);
-    border-radius: var(--radius-md);
-    padding: 1.5rem;
-  }
-
-  .pillar-card__title {
-    font-size: 1.12rem;
-    color: var(--color-black);
-    margin-bottom: 0.5rem;
-  }
-
-  .pillar-card__desc {
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-  }
+  .about { display:grid; grid-template-columns:1fr; gap:2.5rem; align-items:center }
+  .about__content { display:flex; flex-direction:column; gap:1rem; color:var(--color-text-muted) }
+  .about__content strong { color:var(--color-black) }
+  .about__actions { display:flex; flex-wrap:wrap; gap:.75rem; margin-top:.5rem }
+  .about__media { width:100%; max-height:520px; object-fit:cover; border-radius:var(--radius-lg); border:1px solid var(--color-gray-200) }
+  .pillar-card { padding:1.5rem; border:1px solid var(--color-gray-200); border-left:4px solid var(--color-red); border-radius:var(--radius-md); background:var(--color-white-pure) }
+  .pillar-card h3 { font-size:1.12rem; margin-bottom:.5rem }
+  .pillar-card p { color:var(--color-text-muted) }
+  @media (min-width:960px) { .about { grid-template-columns:1.05fr .95fr; gap:3.5rem } }
 </style>

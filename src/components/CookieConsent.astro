@@ -34,7 +34,7 @@
 
 <script is:inline>
   (function () {
-    var key = window.__RECUPERATECH_CONSENT_KEY__ || 'recuperatech_cookie_consent_v1';
+    var key = window.__INTERATECH_CONSENT_KEY__ || 'interatech_cookie_consent_v1';
     var banner = document.getElementById('cookie-consent-banner');
     var btnAccept = document.getElementById('cookie-accept-all');
     var btnReject = document.getElementById('cookie-reject-all');
@@ -62,8 +62,8 @@
         localStorage.setItem(key, JSON.stringify(payload));
       } catch (e) {}
       banner.hidden = true;
-      if (typeof window.recuperatechApplyConsent === 'function') {
-        window.recuperatechApplyConsent(payload);
+      if (typeof window.interatechApplyConsent === 'function') {
+        window.interatechApplyConsent(payload);
       }
     }
 

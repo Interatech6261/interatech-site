@@ -10,7 +10,7 @@ export const TRACKING_CONFIG = {
   GTM_ID: '', // Ex: 'GTM-XXXXXXX' — deixe vazio para usar GA4 e Meta Pixel diretamente
 } as const;
 
-export const CONSENT_STORAGE_KEY = 'recuperatech_cookie_consent_v1';
+export const CONSENT_STORAGE_KEY = 'interatech_cookie_consent_v1';
 
 export type ConsentPreferences = {
   essential: true;

@@ -1,7 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import logoRecuperatech from '../assets/images/logo-recuperatech.webp';
-
 interface Props {
   variant?: 'dark' | 'light';
   size?: 'sm' | 'md' | 'lg';
@@ -10,35 +7,24 @@ interface Props {
 const { variant = 'dark', size = 'md' } = Astro.props;
 const textColor = variant === 'dark' ? '#F7F7F7' : '#010101';
 const subColor = variant === 'dark' ? '#B4B4BC' : '#52525B';
-const imgSize = size === 'sm' ? 32 : size === 'lg' ? 46 : 38;
 ---
 
-<span class={`brand-logo brand-logo--${size}`} aria-label="RECUPERATECH — Grupo INTERATECH">
+<span class={`brand-logo brand-logo--${size}`} aria-label="INTERATECH Formação Profissional">
   <span class="brand-logo__mark">
-    <Image
-      src={logoRecuperatech}
-      alt="Logo RECUPERATECH"
-      width={imgSize}
-      height={imgSize}
-      class="brand-logo__img"
-      loading="eager"
-      decoding="sync"
-    />
+    <span class="brand-logo__symbol" aria-hidden="true">I</span>
   </span>
   <span class="brand-logo__text">
     <span class="brand-logo__name" style={`color: ${textColor};`}>
-      RECUPERA<span class="brand-logo__accent">TECH</span>
+      INTERA<span class="brand-logo__accent">TECH</span>
     </span>
-    <span class="brand-logo__group" style={`color: ${subColor};`}>
-      Grupo INTERATECH
-    </span>
+    <span class="brand-logo__group" style={`color: ${subColor};`}>Formação profissional</span>
   </span>
 </span>
 
 <style>
   /**
    * Bloco: .brand-logo
-   * Identidade visual oficial da marca RECUPERATECH — Grupo INTERATECH.
+   * Identidade visual da INTERATECH.
    * Elementos:   __mark, __img, __text, __name, __accent, __group
    * Modificadores: --sm, --md, --lg
    */
@@ -73,10 +59,11 @@ const imgSize = size === 'sm' ? 32 : size === 'lg' ? 46 : 38;
     height: 46px;
   }
 
-  .brand-logo__img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
+  .brand-logo__symbol {
+    color: var(--color-red);
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    font-weight: 800;
   }
 
   .brand-logo__text {

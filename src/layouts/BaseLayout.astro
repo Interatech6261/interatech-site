@@ -38,12 +38,12 @@ const ogImageUrl = new URL(ogImage, SITE_CONFIG.url).toString();
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
-  '@type': 'ComputerRepair',
+  '@type': 'EducationalOrganization',
   '@id': `${SITE_CONFIG.url}/#localbusiness`,
   name: SITE_CONFIG.name,
   description: SITE_CONFIG.segment,
   url: SITE_CONFIG.url,
-  telephone: '+5524992433013',
+  telephone: '+552433508627',
   image: ogImageUrl,
   address: {
     '@type': 'PostalAddress',
@@ -53,11 +53,7 @@ const localBusinessSchema = {
     postalCode: SITE_CONFIG.address.postalCode,
     addressCountry: SITE_CONFIG.address.country,
   },
-  parentOrganization: {
-    '@type': 'Organization',
-    name: SITE_CONFIG.group,
-  },
-  sameAs: [SITE_CONFIG.social.instagram, SITE_CONFIG.social.facebook],
+  sameAs: [SITE_CONFIG.social.instagram, SITE_CONFIG.social.facebook].filter(Boolean),
   areaServed: {
     '@type': 'City',
     name: 'Volta Redonda',
@@ -134,8 +130,8 @@ const allSchemas = [
         CONSENT_STORAGE_KEY,
       }}
     >
-      window.__RECUPERATECH_TRACKING__ = TRACKING_CONFIG;
-      window.__RECUPERATECH_CONSENT_KEY__ = CONSENT_STORAGE_KEY;
+      window.__INTERATECH_TRACKING__ = TRACKING_CONFIG;
+      window.__INTERATECH_CONSENT_KEY__ = CONSENT_STORAGE_KEY;
     </script>
   </head>
   <body>
@@ -154,8 +150,8 @@ const allSchemas = [
     <!-- Client-side Event Tracking (GA4 + Meta Pixel) respecting LGPD Consent -->
     <script is:inline>
       (function () {
-        var cfg = window.__RECUPERATECH_TRACKING__ || {};
-        var consentKey = window.__RECUPERATECH_CONSENT_KEY__ || 'recuperatech_cookie_consent_v1';
+        var cfg = window.__INTERATECH_TRACKING__ || {};
+        var consentKey = window.__INTERATECH_CONSENT_KEY__ || 'interatech_cookie_consent_v1';
         var loadedGA4 = false;
         var loadedPixel = false;
         var loadedGTM = false;
@@ -243,10 +239,10 @@ const allSchemas = [
           }
         }
 
-        window.recuperatechApplyConsent = applyConsent;
+        window.interatechApplyConsent = applyConsent;
         applyConsent(getConsent());
 
-        window.recuperatechTrack = function (eventName, params) {
+        window.interatechTrack = function (eventName, params) {
           var consent = getConsent();
           var safeParams = Object.assign(
             {
@@ -279,7 +275,7 @@ const allSchemas = [
           var trackType = target.getAttribute('data-track');
           var ctaPosition = target.getAttribute('data-cta-position') || 'unknown';
           var serviceCategory = target.getAttribute('data-service-category') || 'geral';
-          window.recuperatechTrack(trackType, {
+          window.interatechTrack(trackType, {
             cta_position: ctaPosition,
             service_category: serviceCategory,
           });
