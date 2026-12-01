@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CtaBlock from '../components/CtaBlock.astro';
 import { SITE_CONFIG, buildWhatsAppUrl } from '../config/site';
-import heroImage from '../assets/images/home-serviceshardware-montagempersonalizada.webp';
+import heroImage from '../assets/images/home-students.webp';
 
 const coursesUrl = buildWhatsAppUrl('Olá! Acessei o site da INTERATECH e gostaria de conhecer os cursos disponíveis.');
 const consultUrl = buildWhatsAppUrl('Olá! Gostaria de solicitar uma consultoria gratuita para descobrir quais cursos são mais adequados aos meus objetivos.');
@@ -86,7 +86,7 @@ const faqSchema = {
       </div>
       <div class="hero__media">
         <div class="hero__image-frame">
-          <Image class="hero__img" src={heroImage} alt="Profissional montando um computador em uma bancada de trabalho" width={900} height={600} widths={[480,768,900]} sizes="(max-width:859px) 100vw,48vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
+          <Image class="hero__img" src={heroImage} alt="Aluna em um laboratório de informática com computadores ao fundo" width={1024} height={1024} widths={[480,768,900]} sizes="(max-width:859px) 100vw,48vw" format="webp" quality={82} loading="eager" fetchpriority="high" />
         </div>
         <div class="hero__note">
           <span class="hero__note-label">Aprendizado com propósito</span>
