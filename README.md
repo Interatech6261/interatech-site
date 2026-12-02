@@ -1,66 +1,52 @@
-# RECUPERATECH
+# INTERATECH
 
-Site institucional da RECUPERATECH, assistência técnica de computadores e notebooks em Volta Redonda - RJ. O projeto é um site estático feito com Astro.
+Site institucional da INTERATECH Formação Profissional, com informações sobre cursos de informática, tecnologia e desenvolvimento profissional em Volta Redonda - RJ. O site é gerado estaticamente com Astro.
 
 ## Tecnologias
 
 - Astro 7
-- TypeScript
-- CSS
+- TypeScript e CSS
 - `@astrojs/sitemap`
-- Otimização de imagens pelo serviço Sharp do Astro
+- Otimização de imagens com Sharp
 
 ## Desenvolvimento
 
-Instale as dependências e inicie o servidor local:
+Requisitos: Node.js e npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Gere e visualize a versão de produção:
+Para validar a versão de produção:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-O build estático é gerado em `dist/`. A configuração de site e sitemap fica em `astro.config.mjs`; informações públicas da empresa e os endereços de contato ficam em `src/config/site.ts`.
+O build estático é gerado em `dist/`. O conteúdo das categorias e cursos fica em `src/data/courses.json`; informações públicas, contato e domínio ficam em `src/config/site.ts`.
 
-## SEO já implementado
+## SEO e publicação
 
-- Título, descrição, canonical, Open Graph e Twitter Card por página, compartilhados pelo layout base.
-- HTML em português do Brasil (`pt-BR`).
-- Sitemap gerado no build; a página 404 é excluída.
-- `robots.txt` permite rastreamento e informa o endereço do sitemap.
-- Dados estruturados JSON-LD para a empresa, breadcrumbs, catálogo de serviços e FAQ.
-- Imagens com texto alternativo e formatos WebP.
-- Cache Netlify: páginas com validade curta e assets versionados do Astro com cache imutável.
+- Títulos, descrições, canonical e metadados Open Graph/Twitter são definidos por página no layout base.
+- O layout publica dados estruturados JSON-LD para a organização educacional e o site. Páginas internas também podem incluir breadcrumbs e dados específicos.
+- O sitemap é gerado durante o build. `public/robots.txt` informa sua localização.
+- Imagens locais são otimizadas pelo Astro; imagens de conteúdo incluem texto alternativo.
+- `public/_headers` define cache curto para páginas e cache imutável para arquivos versionados em `/_astro/`.
+- O domínio canônico está definido em `astro.config.mjs` e `src/config/site.ts`.
 
-## Pendências de SEO e conteúdo
+Antes de publicar alterações de domínio, atualize os dois arquivos de configuração e o endereço do sitemap em `public/robots.txt`.
 
-### Alta prioridade — completar a política de privacidade
+## Pendências antes da publicação definitiva
 
-A página `src/pages/politica-de-privacidade.astro` ainda contém um aviso editorial e campos de exemplo. Antes da publicação definitiva, substituir pelos dados oficiais:
+A política em `src/pages/politica-de-privacidade.astro` contém campos de exemplo para dados societários, responsável por privacidade, contato e retenção. A página está marcada como `noindex` até que esses dados sejam substituídos por informações oficiais. Não preencher esses campos por suposição.
 
-- Razão social completa e CNPJ.
-- Nome do controlador e/ou encarregado de dados (DPO).
-- E-mail para assuntos de privacidade.
-- Prazos de retenção de dados.
+Confirme também no ambiente de hospedagem:
 
-Não preencher esses campos por suposição. Se a política ainda não estiver pronta para publicação, avaliar temporariamente impedir sua indexação.
+- HTTPS, domínio canônico e redirecionamentos;
+- disponibilidade do sitemap e do `robots.txt`;
+- regras de cache configuradas em `public/_headers`;
+- propriedade do domínio e sitemap no Google Search Console.
 
-### Melhorias recomendadas
-
-- **SEO local:** o título da página de serviços não menciona a cidade. Avaliar `Serviços de Informática em Volta Redonda | RECUPERATECH` em `src/pages/servicos.astro`.
-- **Compartilhamento social:** atualmente as páginas usam a mesma imagem da Home. Criar uma imagem social dedicada, preferencialmente em proporção 1200 × 630, e definir imagens adequadas para as páginas principais.
-- **Dados locais estruturados:** adicionar coordenadas, horários de atendimento e outros dados locais somente após confirmação pela empresa. A estrutura atual está em `src/layouts/BaseLayout.astro`.
-- **Search Console:** verificar a propriedade do domínio, enviar o sitemap e acompanhar indexação, consultas e Core Web Vitals.
-- **Hospedagem:** confirmar em produção o HTTPS, redirecionamentos para o domínio canônico sem `www`, disponibilidade do `robots.txt` e sitemap e aplicação das regras de cache do Netlify.
-
-## Resultado da revisão técnica
-
-Na versão gerada localmente, as páginas principais têm títulos e descrições distintos, cada página tem um único `H1`, as imagens possuem texto alternativo e não foram encontrados links internos quebrados. Os JSON-LD gerados são JSON válido.
-
-A revisão não confirmou a indexação no Google nem o comportamento do domínio publicado. Esses pontos precisam ser verificados no Search Console e na hospedagem em produção.
+O build local verifica a geração do site, mas não confirma indexação em buscadores nem a configuração do domínio em produção.

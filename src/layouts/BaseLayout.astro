@@ -6,7 +6,8 @@ import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import CookieConsent from '../components/CookieConsent.astro';
 import { SITE_CONFIG } from '../config/site';
 import { TRACKING_CONFIG, CONSENT_STORAGE_KEY } from '../config/tracking';
-import heroCoverImg from '../assets/images/home-pc.webp';
+import heroCoverImg from '../assets/images/home-students.webp';
+import logoImage from '../assets/images/logo-interatech.webp';
 
 interface BreadcrumbItem {
   name: string;
@@ -18,6 +19,7 @@ interface Props {
   description: string;
   canonicalPath?: string;
   ogImage?: string;
+  ogImageAlt?: string;
   noindex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   extraSchemas?: Record<string, unknown>[];
@@ -28,6 +30,7 @@ const {
   description,
   canonicalPath = Astro.url.pathname,
   ogImage = heroCoverImg.src,
+  ogImageAlt = `${SITE_CONFIG.fullTitle} em Volta Redonda`,
   noindex = false,
   breadcrumbs = [],
   extraSchemas = [],
@@ -35,29 +38,53 @@ const {
 
 const canonicalUrl = new URL(canonicalPath, SITE_CONFIG.url).toString();
 const ogImageUrl = new URL(ogImage, SITE_CONFIG.url).toString();
+const logoUrl = new URL(logoImage.src, SITE_CONFIG.url).toString();
+const socialProfiles = [SITE_CONFIG.social.instagram, SITE_CONFIG.social.facebook].filter(Boolean);
 
 const localBusinessSchema = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
-  '@id': `${SITE_CONFIG.url}/#localbusiness`,
-  name: SITE_CONFIG.name,
+  '@id': `${SITE_CONFIG.url}/#organization`,
+  name: SITE_CONFIG.fullTitle,
   description: SITE_CONFIG.segment,
   url: SITE_CONFIG.url,
   telephone: '+552433508627',
   image: ogImageUrl,
+  logo: {
+    '@type': 'ImageObject',
+    url: logoUrl,
+    width: 195,
+    height: 124,
+  },
   address: {
     '@type': 'PostalAddress',
-    streetAddress: SITE_CONFIG.address.street,
     addressLocality: SITE_CONFIG.address.city,
     addressRegion: SITE_CONFIG.address.state,
-    postalCode: SITE_CONFIG.address.postalCode,
     addressCountry: SITE_CONFIG.address.country,
+    ...(SITE_CONFIG.address.street ? { streetAddress: SITE_CONFIG.address.street } : {}),
+    ...(SITE_CONFIG.address.postalCode ? { postalCode: SITE_CONFIG.address.postalCode } : {}),
   },
-  sameAs: [SITE_CONFIG.social.instagram, SITE_CONFIG.social.facebook].filter(Boolean),
+  ...(socialProfiles.length > 0 ? { sameAs: socialProfiles } : {}),
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: '+552433508627',
+    contactType: 'customer service',
+    availableLanguage: 'Portuguese',
+  },
   areaServed: {
     '@type': 'City',
-    name: 'Volta Redonda',
+    name: SITE_CONFIG.address.city,
   },
+};
+
+const websiteSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${SITE_CONFIG.url}/#website`,
+  url: SITE_CONFIG.url,
+  name: SITE_CONFIG.fullTitle,
+  inLanguage: 'pt-BR',
+  publisher: { '@id': `${SITE_CONFIG.url}/#organization` },
 };
 
 const breadcrumbSchema =
@@ -76,6 +103,7 @@ const breadcrumbSchema =
 
 const allSchemas = [
   localBusinessSchema,
+  websiteSchema,
   ...(breadcrumbSchema ? [breadcrumbSchema] : []),
   ...extraSchemas,
 ];
@@ -102,12 +130,14 @@ const allSchemas = [
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:alt" content={ogImageAlt} />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
 
     <!-- Google Fonts: Inter & Manrope (preconnect + swap) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
